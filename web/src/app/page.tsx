@@ -23,14 +23,24 @@ export default function HomePage({ searchParams }: { searchParams: Promise<RawSe
       <section
         id="packages"
         aria-labelledby="packages-heading"
-        className="mx-auto w-full max-w-6xl scroll-mt-4 px-4 py-10 sm:px-6"
+        className="mx-auto w-full max-w-6xl scroll-mt-4 px-4 py-14 sm:px-6 sm:py-20"
       >
-        <h2 id="packages-heading" className="font-display text-3xl font-semibold tracking-tight">
-          Tour packages
-        </h2>
-        <p className="mt-3 max-w-prose text-lg text-muted">
-          The price shown is for the package. Your Sustainable Development Fee is added when you book.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <div>
+            <h2 id="packages-heading" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              Tour packages
+            </h2>
+            <p className="mt-3 max-w-xl text-lg text-muted">
+              The price shown is for the package. Your Sustainable Development Fee is added when you
+              book.
+            </p>
+          </div>
+          {/* The count needs the same request data as the list, so it streams in
+              behind its own boundary while the heading renders at once. */}
+          <Suspense fallback={<span aria-hidden="true" className="h-6 w-24 rounded-full bg-line motion-safe:animate-pulse" />}>
+            <PackageCount searchParams={searchParams} />
+          </Suspense>
+        </div>
         {/* searchParams is only known per request, so everything that reads it
             streams in behind this boundary while the heading renders at once. */}
         <Suspense fallback={<BrowseSkeleton />}>
@@ -47,6 +57,22 @@ async function Hero({ searchParams }: { searchParams: Promise<RawSearchParams> }
   return <HomeHero filters={filters} showClear={hasFilters} />;
 }
 
+async function PackageCount({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
+  const filters = parseFilters(await searchParams);
+  const { pagination } = await listPackages({
+    dzongkhag: filters.dzongkhag,
+    category: filters.category,
+    maxDurationDays: filters.maxDurationDays,
+    page: filters.page,
+    pageSize: PAGE_SIZE,
+  });
+  return (
+    <p role="status" className="rounded-full border border-line bg-paper px-4 py-1.5 text-sm font-medium text-muted">
+      {pagination.total} {pagination.total === 1 ? "package" : "packages"}
+    </p>
+  );
+}
+
 async function Browse({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   const filters = parseFilters(await searchParams);
   const { packages, pagination } = await listPackages({
@@ -58,12 +84,9 @@ async function Browse({ searchParams }: { searchParams: Promise<RawSearchParams>
   });
 
   return (
-    <div className="mt-8 space-y-6">
-      <p role="status" className="text-base text-muted">
-        {pagination.total} {pagination.total === 1 ? "package" : "packages"}
-      </p>
+    <div className="mt-10 space-y-8">
       {packages.length === 0 ? (
-        <div className="border border-line bg-paper p-8">
+        <div className="rounded-3xl border border-line bg-paper p-8">
           <h2 className="font-display text-xl font-semibold">No packages match these filters</h2>
           <p className="mt-2 text-muted">
             Try a different dzongkhag or type of trip, or{" "}
@@ -74,9 +97,12 @@ async function Browse({ searchParams }: { searchParams: Promise<RawSearchParams>
           </p>
         </div>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        /* Flex, not a grid, so a last row with fewer cards is centred instead of
+            leaving one card alone on the left. Each card takes one half or one
+            third of the row, minus its share of the 1.5rem gaps. */
+        <ul className="flex flex-wrap justify-center gap-6">
           {packages.map((pkg, index) => (
-            <li key={pkg.id} className="flex">
+            <li key={pkg.id} className="flex w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
               <Reveal className="flex w-full" delay={(index % 3) * 90}>
                 <PackageCard pkg={pkg} />
               </Reveal>
@@ -91,14 +117,13 @@ async function Browse({ searchParams }: { searchParams: Promise<RawSearchParams>
 
 function BrowseSkeleton() {
   return (
-    <div className="mt-8 space-y-6">
+    <div className="mt-10 space-y-8">
       <p role="status" className="sr-only">
         Loading packages
       </p>
-      <div aria-hidden="true" className="h-28 border border-line bg-paper" />
-      <ul aria-hidden="true" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul aria-hidden="true" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }, (_, index) => (
-          <li key={index} className="h-56 border border-line bg-paper motion-safe:animate-pulse" />
+          <li key={index} className="h-96 rounded-3xl border border-line bg-paper motion-safe:animate-pulse" />
         ))}
       </ul>
     </div>
