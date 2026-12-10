@@ -67,7 +67,7 @@ async function PackageDetail({ params }: { params: Promise<{ id: string }> }) {
     <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_20rem]">
       <article>
         {pkg.imageUrl ? (
-          <div className="relative mb-6 aspect-[3/2] w-full overflow-hidden bg-line sm:aspect-[2/1]">
+          <div className="reveal-window relative mb-6 aspect-[3/2] w-full overflow-hidden bg-line sm:aspect-[2/1]">
             <Image
               src={pkg.imageUrl}
               alt={`${pkg.title}, ${pkg.dzongkhag}`}
