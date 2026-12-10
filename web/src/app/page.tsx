@@ -5,6 +5,7 @@ import { FilterBar } from "@/components/filter-bar";
 import { HomeHero } from "@/components/home-hero";
 import { PackageCard } from "@/components/package-card";
 import { PaginationNav } from "@/components/pagination-nav";
+import { Reveal } from "@/components/reveal";
 import { listPackages } from "@/lib/api";
 import { PAGE_SIZE, parseFilters, toQuery, type RawSearchParams } from "@/lib/filters";
 
@@ -67,9 +68,11 @@ async function Browse({ searchParams }: { searchParams: Promise<RawSearchParams>
         </div>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {packages.map((pkg) => (
+          {packages.map((pkg, index) => (
             <li key={pkg.id} className="flex">
-              <PackageCard pkg={pkg} />
+              <Reveal className="flex w-full" delay={(index % 3) * 90}>
+                <PackageCard pkg={pkg} />
+              </Reveal>
             </li>
           ))}
         </ul>
