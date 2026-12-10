@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BookingShell } from "@/components/booking-shell";
+import { Reveal } from "@/components/reveal";
 import { BOOKING_STATUS_LABELS, listMyBookings } from "@/lib/bookings-api";
 import { BOOKING_NEXT_HINT } from "@/lib/booking-flow";
 import { formatDay } from "@/lib/dates";
@@ -41,11 +42,12 @@ async function MyBookings() {
         </div>
       ) : (
         <ul className="mt-6 grid gap-4">
-          {result.bookings.map((booking) => (
+          {result.bookings.map((booking, index) => (
             <li key={booking.id}>
+              <Reveal delay={Math.min(index, 4) * 70}>
               <Link
                 href={`/bookings/${booking.id}`}
-                className="block border border-line bg-paper p-5 hover:border-brand"
+                className="block border border-line bg-paper p-5 transition duration-300 hover:border-brand hover:shadow-lg motion-safe:hover:-translate-y-0.5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <h2 className="font-display text-xl font-semibold">{booking.package.title}</h2>
@@ -67,6 +69,7 @@ async function MyBookings() {
                 </p>
                 <p className="mt-2 text-base font-medium">{BOOKING_NEXT_HINT[booking.status]}</p>
               </Link>
+              </Reveal>
             </li>
           ))}
         </ul>

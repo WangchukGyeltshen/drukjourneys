@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { FilterBar } from "@/components/filter-bar";
-import { HomeHero } from "@/components/home-hero";
+import { HomeHero, HomeHeroFallback } from "@/components/home-hero";
 import { PackageCard } from "@/components/package-card";
 import { PaginationNav } from "@/components/pagination-nav";
 import { Reveal } from "@/components/reveal";
@@ -16,7 +15,11 @@ export const metadata: Metadata = {
 export default function HomePage({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   return (
     <>
-      <HomeHero />
+      {/* The hero reads the visitor's choices from the URL, so it streams in
+          behind its own boundary, like the package list below it. */}
+      <Suspense fallback={<HomeHeroFallback />}>
+        <Hero searchParams={searchParams} />
+      </Suspense>
       <section
         id="packages"
         aria-labelledby="packages-heading"
@@ -38,6 +41,12 @@ export default function HomePage({ searchParams }: { searchParams: Promise<RawSe
   );
 }
 
+async function Hero({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
+  const filters = parseFilters(await searchParams);
+  const hasFilters = Boolean(filters.dzongkhag || filters.category || filters.maxDurationDays);
+  return <HomeHero filters={filters} showClear={hasFilters} />;
+}
+
 async function Browse({ searchParams }: { searchParams: Promise<RawSearchParams> }) {
   const filters = parseFilters(await searchParams);
   const { packages, pagination } = await listPackages({
@@ -47,11 +56,9 @@ async function Browse({ searchParams }: { searchParams: Promise<RawSearchParams>
     page: filters.page,
     pageSize: PAGE_SIZE,
   });
-  const hasFilters = Boolean(filters.dzongkhag || filters.category || filters.maxDurationDays);
 
   return (
     <div className="mt-8 space-y-6">
-      <FilterBar filters={filters} showClear={hasFilters} />
       <p role="status" className="text-base text-muted">
         {pagination.total} {pagination.total === 1 ? "package" : "packages"}
       </p>

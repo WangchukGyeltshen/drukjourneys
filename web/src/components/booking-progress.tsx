@@ -42,7 +42,7 @@ export function BookingProgress({ steps, active }: { steps: FlowStep[]; active?:
           const base = "flex min-h-11 items-center gap-3 border-t-4 bg-paper px-3 py-2";
           const tone = step.key === active ? "border-brand" : step.state === "done" ? "border-brand/40" : "border-line";
           return (
-            <li key={step.key}>
+            <li key={step.key} className="step-rise" style={{ animationDelay: `${index * 70}ms` }}>
               {step.href ? (
                 <Link
                   href={step.href}
