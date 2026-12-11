@@ -5,6 +5,8 @@ import { HomeHero, HomeHeroFallback } from "@/components/home-hero";
 import { PackageCard } from "@/components/package-card";
 import { PaginationNav } from "@/components/pagination-nav";
 import { Reveal } from "@/components/reveal";
+import { SideContours } from "@/components/contour-lines";
+import { HowItWorks } from "@/components/how-it-works";
 import { listPackages } from "@/lib/api";
 import { PAGE_SIZE, parseFilters, toQuery, type RawSearchParams } from "@/lib/filters";
 
@@ -20,33 +22,38 @@ export default function HomePage({ searchParams }: { searchParams: Promise<RawSe
       <Suspense fallback={<HomeHeroFallback />}>
         <Hero searchParams={searchParams} />
       </Suspense>
-      <section
-        id="packages"
-        aria-labelledby="packages-heading"
-        className="mx-auto w-full max-w-6xl scroll-mt-4 px-4 py-14 sm:px-6 sm:py-20"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-          <div>
-            <h2 id="packages-heading" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              Tour packages
-            </h2>
-            <p className="mt-3 max-w-xl text-lg text-muted">
-              The price shown is for the package. Your Sustainable Development Fee is added when you
-              book.
-            </p>
+      {/* The same contour lines as the hero, fainter, so the page reads as one piece. */}
+      <div className="relative overflow-hidden">
+        <SideContours strength="quiet" />
+        <section
+          id="packages"
+          aria-labelledby="packages-heading"
+          className="relative mx-auto w-full max-w-6xl scroll-mt-4 px-4 py-14 sm:px-6 sm:py-20"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div>
+              <h2 id="packages-heading" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                Tour packages
+              </h2>
+              <p className="mt-3 max-w-xl text-lg text-muted">
+                The price shown is for the package. Your Sustainable Development Fee is added when you
+                book.
+              </p>
+            </div>
+            {/* The count needs the same request data as the list, so it streams in
+                behind its own boundary while the heading renders at once. */}
+            <Suspense fallback={<span aria-hidden="true" className="h-6 w-24 rounded-full bg-line motion-safe:animate-pulse" />}>
+              <PackageCount searchParams={searchParams} />
+            </Suspense>
           </div>
-          {/* The count needs the same request data as the list, so it streams in
-              behind its own boundary while the heading renders at once. */}
-          <Suspense fallback={<span aria-hidden="true" className="h-6 w-24 rounded-full bg-line motion-safe:animate-pulse" />}>
-            <PackageCount searchParams={searchParams} />
+          {/* searchParams is only known per request, so everything that reads it
+              streams in behind this boundary while the heading renders at once. */}
+          <Suspense fallback={<BrowseSkeleton />}>
+            <Browse searchParams={searchParams} />
           </Suspense>
-        </div>
-        {/* searchParams is only known per request, so everything that reads it
-            streams in behind this boundary while the heading renders at once. */}
-        <Suspense fallback={<BrowseSkeleton />}>
-          <Browse searchParams={searchParams} />
-        </Suspense>
-      </section>
+        </section>
+      </div>
+      <HowItWorks />
     </>
   );
 }

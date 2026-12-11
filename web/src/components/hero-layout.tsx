@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SideContours } from '@/components/contour-lines'
 
 // The shape of the home hero: words and a photo panel on the left, a card
 // that overlaps the photo on the right. The live hero and the placeholder shown
@@ -15,7 +16,8 @@ export function HeroLayout({
   card: ReactNode
 }) {
   return (
-    <section aria-labelledby="hero-heading" className="bg-linear-to-b from-glacier to-paper">
+    <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-linear-to-b from-glacier to-paper">
+      <SideContours />
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
         <div className="relative">
           <div className="lg:w-[calc(100%-22rem)]">

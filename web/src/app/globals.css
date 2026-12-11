@@ -137,6 +137,27 @@ body {
   }
 }
 
+/* The journey path on the home page draws itself as it scrolls past. Browsers
+   without scroll-driven animation just show the whole line. */
+@keyframes journey-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-line {
+      transform-origin: top;
+      animation: journey-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 65%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
