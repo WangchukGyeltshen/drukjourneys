@@ -7,6 +7,7 @@ import { PaginationNav } from "@/components/pagination-nav";
 import { Reveal } from "@/components/reveal";
 import { SideContours } from "@/components/contour-lines";
 import { HowItWorks } from "@/components/how-it-works";
+import { WhyBhutan } from "@/components/why-bhutan";
 import { listPackages } from "@/lib/api";
 import { PAGE_SIZE, parseFilters, toQuery, type RawSearchParams } from "@/lib/filters";
 
@@ -54,6 +55,7 @@ export default function HomePage({ searchParams }: { searchParams: Promise<RawSe
         </section>
       </div>
       <HowItWorks />
+      <WhyBhutan />
     </>
   );
 }

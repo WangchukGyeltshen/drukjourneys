@@ -17,15 +17,22 @@ Inspired by the way a friend's site moves from mood to proof to practical detail
 
 1. **Hero (done).** Interactive trip picker with a photo that changes with the chosen type, and a link to the package list.
 2. **Packages (done).** Rounded cards with category and length badges, price row and permit badge; incomplete last row is centred.
-3. **Contour lines continued behind the package list (next).** Even fainter than in the hero, so the page reads as one piece.
-4. **How it works.** Four numbered steps matching the real flow: choose a trip, upload documents, pay securely, meet your guide.
-5. **Know your fee.** A plain explanation of the Sustainable Development Fee with a public estimator: travellers, ages and nights in, fee out, using the same rules as the booking engine. No sign-in needed. Likely its own page with a teaser on the home page.
+3. **Contour lines continued behind the package list (done).** Fainter than in the hero, so the page reads as one piece.
+4. **How it works (done).** A dark journey section: four chapters along one path that draws as you scroll, each with a photo or a small picture of the real screen.
+5. **Know your fee (parked until the backend is ready).** A plain explanation of the Sustainable Development Fee with a public estimator. The estimator needs backend work first, so it waits (see "Backend items found while on the frontend"). A text-only explanation can be built earlier if wanted.
 6. **Why Bhutan.** A short editorial statement in large type with one or two big photos. Drafted by Claude, edited by the owner.
 7. **Reviews.** A strip of real traveller reviews from the system. Check what review data the API returns before designing it.
 8. **Traveller's guide.** Documents we require (passport, visa, photo), permits, practical tips. Seasons and similar facts need a named source before they are written.
 9. **Closing call to action.** One last prompt that sends the visitor back to the picker.
 
 Also considered, not scheduled: a day-by-day timeline on package pages (only if packages store an itinerary), a newsletter sign-up (needs backend work), and a full-width video band.
+
+## Backend items found while on the frontend (not started)
+
+- **SDF age boundary bug.** `server/src/sdf/rates.ts` gives half rate up to and including age 12. Public sources say the full rate starts at 12 and the half rate is for ages 6 to 11. Needs a one-character fix and a test update.
+- **Public group estimate endpoint.** `POST /sdf/calculate` handles one traveller. The estimator needs one call for several ages, using the existing group function.
+- **Unconfirmed rates.** Bangladeshi and Maldivian rates (Nu 1,200 in the table) are not confirmed by a source yet. The rate table is documented as placeholders. Leave these categories out of any public estimator until confirmed.
+- **Discount end date.** Public sources disagree (August 2027 or December 2029). The site must not state an end date.
 
 ## Assets and open questions
 
