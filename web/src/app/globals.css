@@ -158,6 +158,22 @@ body {
   }
 }
 
+/* Slow zoom on the still frame behind the "Why Bhutan" scene, for visitors who
+   have not asked for less motion. */
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kenburns {
+    animation: kenburns 28s ease-in-out infinite alternate;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
