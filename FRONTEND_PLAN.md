@@ -9,10 +9,10 @@ DrukJourneys becomes a **static, story-driven showcase site** for a Bhutan tour 
 - **No online booking.** Visitors enquire, they do not book or pay on the site.
 - **No accounts.** No sign up, no sign in, no user menu.
 - **No personal documents.** Passports, visas and photos are never collected, so there is no personal data to protect.
-- **No backend needed to run the site.** Package information lives in a data file inside `web/`. The site can be hosted as plain static pages.
+- **No backend.** Package information lives in a data file inside `web/`. The backend has been removed from the main branch.
 - **Enquiries by WhatsApp and email links.** Buttons open WhatsApp or an email with the trip name already filled in. No form service, no server.
 - **The effort goes into design.** The story-driven home page, motion, photography and video are the product.
-- **The old booking system is preserved**, not deleted: a git tag marks the last version that had it (`v1-booking-system`), and the `server/` folder stays in the repository, unused by the website.
+- **The old booking system is preserved**, not deleted: the git tag `v1-booking-system` marks the last version that had it, and its documents are in `docs/v1-booking-system/`.
 
 ## Design language (decided)
 
@@ -27,31 +27,37 @@ DrukJourneys becomes a **static, story-driven showcase site** for a Bhutan tour 
 
 1. **Hero (done).** Interactive trip picker with a photo that changes with the chosen type.
 2. **Packages (done).** Rounded cards with category and length badges, price and permit badge, contour lines behind.
-3. **How it works (done, needs rewriting).** Dark journey section with a path that draws itself. It still describes the old booking flow (upload documents, pay, meet your guide). Rewrite it as the enquiry journey: choose a trip, tell us your plans, we shape the trip, meet your guide.
+3. **How it works (done).** Dark journey section with a path that draws itself: choose a trip, tell us your plans, we shape the trip, meet your guide.
 4. **Why Bhutan (done).** Dark video scene (13 seconds cut from four stock clips) with a headline, then three photo cards, all on one dark background.
-5. **Traveller's guide (next).** What to expect and prepare. Use only facts from our own site or with a named source. Do not state fee amounts or discount end dates.
-6. **Closing call to action.** One last prompt with the WhatsApp and email buttons.
+5. **Good to know (done).** Four notes: visitor fees, special permits, guide and vehicle, what to send us. No fee amounts or discount end dates.
+6. **Closing call to action (done).** Headline over a faded still with the WhatsApp and email buttons.
 
 Removed from the story: the Sustainable Development Fee estimator and the reviews strip (both needed the backend). The fee can be explained in words with a link to the official source.
 
-## Work to do for the static pivot (in this order)
+## Work for the static pivot
 
-1. Tag the current state in git: `v1-booking-system`.
-2. Move the packages into a local data file and replace the API calls in `web/src/lib/api.ts`. Packages keep the same fields so the cards and pages keep working.
-3. Remove account and booking pages and code: `login`, `register`, `bookings`, the booking panel, fee summary, documents and payment helpers, the session and proxy code, the user menu.
-4. Add the contact action: WhatsApp and email buttons with the trip name filled in, on each package page, in the header and in the closing section. Needs the real WhatsApp number and email address from the owner.
-5. Rewrite "How it works" for enquiries and remove the booking wording across the site (hero promises, package page, footer).
-6. Finish the story: traveller's guide, closing call to action.
-7. Make the site fully static: remove the need for the API at build time and for runtime server features, so it can be exported as plain pages.
-8. Final polish: photo credits for the real photos, favicon and unused default images in `web/public`, accessibility and phone-width review, performance check of the video and images.
+Done:
+1. Tagged the booking system in git as `v1-booking-system`.
+2. Packages moved into `web/src/lib/packages.ts`, API calls removed.
+3. Account and booking pages and code removed. WhatsApp and email enquiry buttons added (placeholder contact details in `web/src/lib/contact.ts`).
+4. "How it works" and the other wording rewritten for enquiries.
+5. Story finished: "Good to know" and the closing call to action.
+6. Backend removed from the main branch: `server/`, the database setup, backups, Stripe packages and old settings. The requirement documents moved to `docs/v1-booking-system/` and the README rewritten.
+
+Still to do, in this order:
+1. **Make the site fully static.** The home page is "partial prerender" because the hero picker and package filters read the address on the server for each visit. Options: filter in the browser with client code (the page becomes plain static files), or drop the filters. Decide, then build.
+2. **Real contact details** in `contact.ts` (WhatsApp number and email).
+3. **Real content review:** package text, prices, lengths and permit notes.
+4. **Final polish:** photo and video credits, custom favicon, accessibility and phone-width review, performance check of the film and images, `npm audit` items, stop `next dev` rewriting `web/AGENTS.md` (`experimental.agentUpgrade: false`).
+5. **Hosting:** choose a static host and deploy.
 
 ## Assets and open questions
 
 - **Photos.** Only four package photos exist and the Cultural one is a two-picture collage. Wanted: a single Cultural photo and photos for Pilgrimage, Adventure and Wellness. Each needs a named source for a credit line before launch.
 - **Video.** The Why Bhutan video is cut from stock clips the owner supplied. Record the source of each clip before launch.
-- **Contact details.** WhatsApp number and email address, needed for step 4.
+- **Contact details.** WhatsApp number and email address are placeholders in `web/src/lib/contact.ts`.
 - **Package data.** Titles, descriptions, prices and permit notes are copied from the current database. The owner should review them, since they become the content of the site.
-- **Project documents.** The SRS, PRD and SDD describe the booking system and will no longer match the website. Decide later whether to update them or keep them as the record of version 1.
+- **Project documents.** The SRS, PRD and SDD now live in `docs/v1-booking-system/` as the record of version 1. They do not describe the current site.
 - Set `experimental.agentUpgrade: false` in `web/next.config.ts` so `next dev` stops rewriting `web/AGENTS.md`.
 
 ## Standing rules for this frontend

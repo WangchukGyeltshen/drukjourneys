@@ -1,90 +1,58 @@
 # DrukJourneys
 
-A Bhutan-context online travel agency platform: package browsing, Sustainable Development Fee (SDF) and visa handling, guided bookings, and multi-currency payments, built as a student project for the Bachelor of Engineering in Software Engineering program at the College of Science and Technology (CST), Royal University of Bhutan.
+A story-driven website for a Bhutan tour agency. Visitors browse the trips, read why Bhutan is worth the journey, and send an enquiry by WhatsApp or email. There are no accounts, bookings or payments, and no personal data is collected.
 
-## Project Documentation
+Built as a student project for the Bachelor of Engineering in Software Engineering program at the College of Science and Technology (CST), Royal University of Bhutan.
 
-- [`SRS.md`](./SRS.md) — Software Requirements Specification
-- [`PRD.md`](./PRD.md) — Product Requirements Document
-- [`SDD.md`](./SDD.md) — System Design Document (architecture, ER diagram, API contracts)
-- [`SECURITY_NOTES.md`](./SECURITY_NOTES.md) — running log of security decisions made during implementation
+## What is on the site
 
-## Tech Stack
+- **Home page**, told as a story: an interactive trip picker, the packages, how an enquiry works, a short film and photos on why Bhutan, practical notes, and a closing call to action.
+- **A page for each package**, with an enquiry box that opens WhatsApp or an email with the trip name already filled in.
 
-| Layer | Technology |
+## Tech stack
+
+| Part | Technology |
 |---|---|
-| Backend | [Hono](https://hono.dev/) (Node.js/TypeScript) |
-| Database | PostgreSQL + [Prisma ORM](https://www.prisma.io/) |
-| Auth | JWT (access tokens) + rotating opaque refresh tokens |
-| Password hashing | argon2id |
-| Validation | Zod |
-| Local DB | Docker Compose |
+| Framework | [Next.js](https://nextjs.org/) 16 with React 19 |
+| Styling | Tailwind CSS 4 |
+| Fonts | Bricolage Grotesque and Source Sans 3 (loaded through `next/font`) |
+| Content | Plain TypeScript data files, no database or API |
 
-## Architecture
+## Running it locally
 
-DrukJourneys is built as a **modular monolith**: a single deployable backend organized into domain modules (`auth/`, and more to follow: `booking/`, `sdf/`, `admin/`), with Payments and Document Storage planned as the only more isolated components, since they handle the most sensitive data. See [`SDD.md`](./SDD.md) for the full architecture diagram and rationale.
-
-## Getting Started (Local Development)
-
-### Prerequisites
-
-- Node.js (LTS)
-- Docker Desktop
-
-### 1. Start the database
+You need Node.js (LTS). From the repository root:
 
 ```bash
-docker compose up -d
-```
-
-### 2. Configure environment variables
-
-Create `server/.env`:
-
-```
-DATABASE_URL="postgresql://drukjourneys:localdevpassword@localhost:5433/drukjourneys?schema=public"
-JWT_SECRET="<a long random secret>"
-```
-
-### 3. Install dependencies and set up the database
-
-```bash
-cd server
+cd web
 npm install
-npx prisma migrate dev
-npx prisma generate
-```
-
-### 4. Run the dev server
-
-```bash
 npm run dev
 ```
 
-The API runs at `http://localhost:3000`.
+Then open http://localhost:3001. To check a production build:
 
-## API Overview
+```bash
+npm run build
+```
 
-### Auth (`/auth`)
+## Where to change things
 
-| Method | Path | Auth required | Description |
-|---|---|---|---|
-| POST | `/auth/register` | No | Create an account |
-| POST | `/auth/login` | No | Log in, returns access + refresh token |
-| POST | `/auth/refresh` | No (valid refresh token) | Rotate refresh token, issue new access token |
-| POST | `/auth/logout` | No (valid refresh token) | Revoke a refresh token |
-| GET | `/auth/me` | Yes | Current user's profile |
+| To change | Edit |
+|---|---|
+| The trips (titles, text, prices, photos) | `web/src/lib/packages.ts` |
+| WhatsApp number and email address | `web/src/lib/contact.ts` |
+| Photos and the film | `web/public/packages/` and `web/public/story/` |
+| Colours and motion | `web/src/app/globals.css` |
+| The home page sections | `web/src/components/` (`how-it-works.tsx`, `why-bhutan.tsx`, `traveller-guide.tsx`, `closing-cta.tsx`) |
 
-Full API contract, including upcoming modules, is in [`SDD.md`](./SDD.md).
+## Before launch
 
-## Security Highlights
+- Replace the **placeholder** WhatsApp number and email in `contact.ts`.
+- Review the sample package text, prices and lengths in `packages.ts`.
+- Replace the stand-in photos and film in `web/public/` with ones the agency owns or is licensed to use, and credit their sources.
+- Add a custom browser-tab icon.
 
-- Passwords hashed with argon2id; must contain upper/lowercase letters, a number, and a special character
-- Access tokens (JWT) are short-lived (2 hours); refresh tokens are long-lived (7 days), stored server-side only as a SHA-256 hash, and rotated on every use
-- Generic error messages prevent user-enumeration on login
-- Role-based access control (Tourist / Guide / Agent / Admin) enforced via middleware
-- See [`SECURITY_NOTES.md`](./SECURITY_NOTES.md) for the full, dated decision log
+See [`FRONTEND_PLAN.md`](./FRONTEND_PLAN.md) for the design decisions and the remaining plan.
 
-## Project Status
+## History
 
-Currently in Sprint 1 (Agile/Scrum, per [`SDD.md`](./SDD.md) §5): Auth module complete (registration, login, RBAC, refresh/logout). Next up: Sprint 2, package browsing.
+Version 1 was a full booking platform (Hono, PostgreSQL, Stripe, document uploads). It is kept in the git tag `v1-booking-system`, and its requirements, design and security documents are in [`docs/v1-booking-system/`](./docs/v1-booking-system/).
