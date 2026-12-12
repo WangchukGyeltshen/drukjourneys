@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
-    // Travel document uploads can be up to 10 MB (the API enforces this too).
-    serverActions: { bodySizeLimit: "11mb" },
+    // Stops `next dev` from writing upgrade instructions into AGENTS.md on every run.
+    agentUpgrade: false,
   },
   turbopack: {
     rules: {

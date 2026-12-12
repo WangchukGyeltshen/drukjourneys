@@ -44,12 +44,16 @@ Done:
 5. Story finished: "Good to know" and the closing call to action.
 6. Backend removed from the main branch: `server/`, the database setup, backups, Stripe packages and old settings. The requirement documents moved to `docs/v1-booking-system/` and the README rewritten.
 
+7. Home page made fully static: the trip picker and filters now work in the browser, and the build shows `/` as static.
+
+Hosting decision: **Netlify or Vercel**. No static export is needed, and image resizing stays on.
+
 Still to do, in this order:
-1. **Make the site fully static.** The home page is "partial prerender" because the hero picker and package filters read the address on the server for each visit. Options: filter in the browser with client code (the page becomes plain static files), or drop the filters. Decide, then build.
-2. **Real contact details** in `contact.ts` (WhatsApp number and email).
-3. **Real content review:** package text, prices, lengths and permit notes.
-4. **Final polish:** photo and video credits, custom favicon, accessibility and phone-width review, performance check of the film and images, `npm audit` items, stop `next dev` rewriting `web/AGENTS.md` (`experimental.agentUpgrade: false`).
-5. **Hosting:** choose a static host and deploy.
+1. **Polish that needs no input:** custom favicon, stop `next dev` rewriting `web/AGENTS.md` (`experimental.agentUpgrade: false`), `npm audit fix`, and an accessibility and phone-width review of every page.
+2. **Real contact details** in `web/src/lib/contact.ts` (WhatsApp number and email).
+3. **Real content review:** package text, prices, lengths and permit notes in `web/src/lib/packages.ts`.
+4. **Real media:** replace stand-in photos and the film if needed, with credits.
+5. **Deploy** to Netlify or Vercel and test on a real phone.
 
 ## Assets and open questions
 
