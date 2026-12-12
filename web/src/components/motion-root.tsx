@@ -22,7 +22,7 @@ export function MotionRoot() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const lenis = reduce ? null : new Lenis({ autoRaf: true, lerp: 0.085, anchors: { offset: -8 } })
+    const lenis = reduce ? null : new Lenis({ autoRaf: true, lerp: 0.13, anchors: { offset: -8, duration: 0.9 } })
 
     const header = document.querySelector<HTMLElement>('.site-header')
     const hero = document.querySelector<HTMLElement>('[data-hero]')

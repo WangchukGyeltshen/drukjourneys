@@ -14,6 +14,15 @@ import { VIDEOS, type Video } from '@/lib/videos'
  */
 export type SeasonId = 'spring' | 'summer' | 'autumn' | 'winter'
 
+/**
+ * How a chapter is laid out, so the walk does not repeat itself:
+ * - scene: a full-screen film or photograph with the verse at its lower left;
+ * - brief: a shorter scene and a shorter chapter, for a season with no journey of its own;
+ * - peak: the summit of the year, a taller scene with a larger verse and its journeys side by side;
+ * - framed: the verse on the wall beside the photograph in a timber window.
+ */
+export type ChapterForm = 'scene' | 'brief' | 'peak' | 'framed'
+
 export type SceneMedia = { kind: 'video'; media: Video } | { kind: 'photo'; media: Photo; focus?: string }
 
 export type Season = {
@@ -31,6 +40,8 @@ export type Season = {
   gloss?: string
   /** What fills the screen as the chapter opens: a film loop or a photograph. */
   scene: SceneMedia
+  /** How the chapter is laid out; a full-screen scene when not given. */
+  form?: ChapterForm
   /** Shown when no journey sits in this season yet. */
   emptyNote?: string
 }
@@ -56,6 +67,7 @@ export const SEASONS: readonly Season[] = [
   },
   {
     id: 'summer',
+    form: 'brief',
     name: 'Summer',
     dzongkha: DZ.summer,
     months: 'June to August',
@@ -70,10 +82,11 @@ export const SEASONS: readonly Season[] = [
     verse: ['Rain walks up the valleys from the south.', 'The rice stands green in its terraces,', 'and the temples keep their quiet.'],
     gloss: 'A lhakhang is a temple. Many village lhakhangs hold small festivals of their own through the year.',
     scene: { kind: 'photo', media: PHOTOS.punakhaRice },
-    emptyNote: 'No journey is built around the monsoon alone yet. Ask us, and we will plan one around the rain.',
+    emptyNote: 'Or ask us for a journey built around the monsoon itself, and we will plan one around the rain.',
   },
   {
     id: 'autumn',
+    form: 'peak',
     name: 'Autumn',
     dzongkha: DZ.autumn,
     months: 'September to November',
@@ -96,6 +109,7 @@ export const SEASONS: readonly Season[] = [
   },
   {
     id: 'winter',
+    form: 'framed',
     name: 'Winter',
     dzongkha: DZ.winter,
     months: 'December to February',

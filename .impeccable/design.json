@@ -310,7 +310,7 @@
       },
       {
         "name": "lenis",
-        "value": "lerp 0.085, anchors offset -8px",
+        "value": "lerp 0.13, anchors offset -8px, duration 0.9s",
         "purpose": "Inertial scroll; off under reduced motion."
       },
       {

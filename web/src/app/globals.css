@@ -289,6 +289,32 @@ html[data-now='winter'] .season-window[data-season='winter'] .shutter {
   mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
 }
 
+/* Captions over films and photographs sit on a small chip of night glass, so
+   they stay readable over bright sky, snow or a lime-washed wall. */
+.media-caption {
+  width: fit-content;
+  border-radius: 0.6rem;
+  background: rgb(26 17 12 / 0.5);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(8px);
+}
+.text-right.media-caption {
+  margin-left: auto;
+}
+
+/* A label that changes (the phone enquiry bar) fades in rather than snapping. */
+@keyframes label-in {
+  from {
+    opacity: 0;
+  }
+}
+.label-in {
+  animation: label-in 0.2s var(--ease-out-soft);
+}
+
 /* A film fades in over its own still once it is really playing. */
 .scene-video {
   opacity: 0;

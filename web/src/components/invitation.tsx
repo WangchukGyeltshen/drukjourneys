@@ -1,7 +1,7 @@
 import { BilingualHeading } from '@/components/bilingual-heading'
 import { FilmControl, SceneVideo } from '@/components/scene-video'
 import { EnquiryButtons } from '@/components/enquiry-buttons'
-import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '@/lib/contact'
+import { CONTACT_EMAIL, VISITOR_FEE_URL, WHATSAPP_NUMBER } from '@/lib/contact'
 import { DZ } from '@/lib/dzongkha'
 import { VIDEOS } from '@/lib/videos'
 
@@ -14,6 +14,7 @@ const NOTES = [
   {
     title: 'Visitor fees',
     text: 'Most visitors pay a daily government fee for each night in Bhutan, with lower rates for children. It is not part of the journey price. We explain the amounts for your dates.',
+    link: { href: VISITOR_FEE_URL, label: 'Current rates from the Department of Tourism' },
   },
   {
     title: 'Special permits',
@@ -52,7 +53,7 @@ export function Invitation({ trip }: InvitationProps) {
           <SceneVideo video={film} id="film-plan" />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(26_17_12/0.55),rgb(26_17_12/0.82)_45%,rgb(26_17_12/0.9))]" />
-        <figcaption className="absolute bottom-7 left-4 z-10 max-w-[55%] text-sm text-white/70 sm:left-8">
+        <figcaption className="media-caption absolute bottom-7 left-4 z-10 max-w-[55%] sm:left-8">
           <span className="sr-only">{film.alt}. </span>
           {film.caption}
         </figcaption>
@@ -67,7 +68,7 @@ export function Invitation({ trip }: InvitationProps) {
         >
           {trip ? 'Begin this journey' : 'Plan your journey'}
         </BilingualHeading>
-        <p suppressHydrationWarning className="reveal mt-8 max-w-2xl text-pretty text-xl leading-relaxed text-white/90" style={{ ['--d' as string]: '120ms' }}>
+        <p suppressHydrationWarning className="reveal mt-8 max-w-xl text-pretty text-xl leading-relaxed text-white/90" style={{ ['--d' as string]: '120ms' }}>
           Tell us your dates and who is travelling. We reply with a route, your guide and vehicle, and the visitor fees
           for those dates, so you know the whole cost before anything is fixed.
         </p>
@@ -102,7 +103,20 @@ export function BeforeYouAsk() {
           {NOTES.map((note, index) => (
             <div key={note.title} suppressHydrationWarning className="reveal border-t border-ink/20 py-8" style={{ ['--d' as string]: `${(index % 2) * 120}ms` }}>
               <dt className="font-display text-2xl sm:text-3xl">{note.title}</dt>
-              <dd className="mt-3 max-w-prose text-pretty text-lg text-muted">{note.text}</dd>
+              <dd className="mt-3 max-w-prose text-pretty text-lg text-muted">
+                {note.text}
+                {'link' in note && note.link ? (
+                  <a
+                    href={note.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 flex min-h-11 w-fit items-center font-semibold text-ink underline decoration-ochre decoration-2 underline-offset-[6px] hover:text-kemar"
+                  >
+                    {note.link.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : null}
+              </dd>
             </div>
           ))}
         </dl>

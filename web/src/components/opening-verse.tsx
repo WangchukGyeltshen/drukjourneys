@@ -15,9 +15,9 @@ export function OpeningVerse() {
   const ring = seasons.map((line) => line.replace(/[,.]$/, '')).join('   ·   ') + '   ·   '
 
   return (
-    <section id="verse" aria-labelledby="verse-heading" className="relative overflow-hidden px-4 py-24 sm:px-8 sm:py-36">
+    <section id="verse" aria-labelledby="verse-heading" className="relative overflow-hidden px-4 pb-24 pt-6 sm:px-8 sm:pb-32 sm:pt-4">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
-        <div suppressHydrationWarning className="reveal relative mx-auto aspect-square w-full max-w-[44rem]">
+        <div suppressHydrationWarning className="reveal relative mx-auto aspect-square w-full max-w-[min(44rem,72svh)]">
           <svg aria-hidden="true" viewBox="0 0 520 520" className="absolute inset-0 size-full overflow-visible">
             <defs>
               <path id="kora-path" d={`M 260,260 m -${RADIUS},0 a ${RADIUS},${RADIUS} 0 1,1 ${RADIUS * 2},0 a ${RADIUS},${RADIUS} 0 1,1 -${RADIUS * 2},0`} />

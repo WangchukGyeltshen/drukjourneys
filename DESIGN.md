@@ -259,9 +259,11 @@ A warm, earthen palette that moves from day to night across the page: lime-wash,
 
 One centred container (80rem) with 16px gutters, 32px from sm. Sections breathe on 96px vertical padding (128px from sm); season chapter bodies use 16px top and 112px (144px) bottom, since the scene above supplies the arrival. Breakpoints are Tailwind defaults: sm 40rem, md 48rem, lg 64rem (two-column layouts, the five-window grid areas, the phone enquiry bar hides).
 
-The home page runs: hero (100svh), dusk, opening verse (the kora ring), four windows, four season chapters (each a 100svh scene, then story, gloss, facts and journeys), the journey index, "Before you ask", the invitation (min 100svh), the footer.
+The home page runs: hero (100svh), dusk, opening verse (the kora ring), four windows, four season chapters (each opening in its own form, then story, gloss, facts and journeys), the journey index, "Before you ask", the invitation (min 100svh), the footer.
 
 Season windows: text 0.8fr beside a 1.4fr window grid at lg (38rem tall, columns 1.1fr 1fr 1fr, two rows). The current season (from `data-now` on `<html>`, set before first paint; autumn without JavaScript) takes the tall first column and opens first; the others follow in year order; "Every journey, on one sheet" fills the last cell. Below lg, two columns with the current window spanning both (17rem, 23rem at sm; others 10rem, 15rem).
+
+**Chapter forms** (`form` in `lib/seasons.ts`), so the year has a shape: spring is a full **scene** (100svh); summer is **brief** (78svh, smaller heading and verse), the quiet monsoon; autumn is the **peak** (125svh, heading up to 9.5rem, verse up to 3.1rem, its journeys side by side in a two-column grid of stacked panels at lg); winter is **framed**, its heading and verse in ink on the wall beside a 4:5 window frame (max 78svh), as the year turns inward.
 
 Chapter bodies: story 1.3fr beside facts 1fr at lg. Journey panels: framed picture 5fr beside text 7fr from sm. Journey page: article beside a 24rem sticky price panel at lg (top 7rem). Pages without a full-screen opening pad `main` by 5.5rem to clear the floating header.
 
@@ -309,7 +311,7 @@ Fixed, floating. Wordmark in Marcellus (1.25rem, 1.5rem at sm) left; glass "Jour
 A photograph in timber (12px; slim 7px, used for journey and related pictures at 4:3) with the three painted rings around the pane. Pane falls back to wall shade. Hover: the picture scales to 1.045 over 1.4s; season windows also turn the frame kemar over 500ms. The **season label** (paper at 95% with blur, Marcellus 1.25rem, Dzongkha in kemar before the English, top-right corner rounded) sits in the bottom-left corner and carries the **Now tag** (kemar pill, white Label "NOW") on the current season, rendered only in the browser so nothing shifts. The last cell is a kemar pane, "Every journey, on one sheet", whose frame turns kemar deep on hover.
 
 ### Scene
-A 100svh section on night: media in a `data-zoom` layer, the veil, a caption bottom-left (alt text in sr-only), and centred content: signboard title, months in Label wide, verse. Media is a film or a photograph. The FilmControl is the scene's last child.
+A section on night (height by chapter form): media in a `data-zoom` layer, the veil, a caption chip at the top right (alt text in sr-only), and content at the lower left: signboard title, months in Label wide, verse. Media is a film or a photograph. The FilmControl is the scene's last child.
 
 ### Films
 Muted, looping, `playsInline`, `aria-hidden`, out of the tab order, over their poster still, which is a real image underneath so the scene is complete without JavaScript or motion. Only the hero film preloads (its still loads with priority); others preload nothing. Films play only while at least 12% in view and pause when they leave; a visitor's pause is kept. On first play a film fades in over its still (1.4s). Under reduced motion no film starts by itself. Every film has a **FilmControl** above the scene's veil and text: a 44px round button, white border at 55%, night at 45% with blur, pause or play icon, sr-only label, hover white with kemar icon. Every film and photograph carries caption, credit, licence, licence URL and source (`lib/videos.ts`, `lib/photos.ts`); the footer lists them in a folding "Film and photo credits".
@@ -317,24 +319,30 @@ Muted, looping, `playsInline`, `aria-hidden`, out of the tab order, over their p
 ### Verse
 `Verse` hangs its lines like a thangka: a 2px ochre rod with 9px diamond ends above and below, real text between (1.4rem padding on the sheet), odd lines roman, even lines italic, listed glow words in Ochre Text on the wall or Ochre on dark. On season scenes the signboard heading and verse stand at the lower left (max 42rem) over a veil darkest at the lower left, with the caption at the top right; on journey pages the season's verse hangs left-aligned on the wall. Nothing is pinned.
 
+### Caption chip
+`.media-caption` sits every caption over a photograph or film on a small chip: night at 50% with 8px blur, 0.875rem white at 92%, 0.6rem radius, fit to its text (right-aligned chips push to the right edge). Captions stay readable over any picture.
+
+### Season marker
+At xl only, a fixed rail at the left edge in night glass: four diamond links with season names, the current season's diamond filled ochre with `aria-current="location"`. It shows only while the season chapters cross the middle 40% of the screen.
+
 ### Ruled lists and the journey index
-Facts, journey labels (When, Days, From), the journey page details and the index share one anatomy: ink rule at 25% on top, ink at 15% between rows, a Label term and a body value, tabular figures, price in bold. Index rows tint white at 50% on hover; titles turn kemar and underline at 6px.
+Facts, journey labels (When, Days, From), the journey page details and the index share one anatomy: ink rule at 25% on top, ink at 15% between rows, a Label term and a body value, tabular figures, price in bold. Index rows tint white at 50% on hover; titles turn kemar and underline at 6px. The index also carries a Style column (md and up; under the title on phones), a filled ochre diamond with "Permit" where a special permit is needed, and an Ask column whose 44px link opens WhatsApp with the journey named.
 
 ### Journey panel
-Slim-framed picture beside the title (Marcellus, hover kemar and underline), places in Ochre Text, a muted description, the ruled label, the permit marker when needed, then a primary pill and "The whole journey" link (2px ochre underline at 7px, hover kemar). It carries `data-journey` so the phone bar can name it.
+Slim-framed picture beside the title (Marcellus, hover kemar and underline), places in Ochre Text, a muted description, the ruled label, the permit marker when needed, then a primary pill and "The whole journey" link (2px ochre underline at 7px, hover kemar). It carries `data-journey` (the journey's short title) and `data-journey-season` so the phone bar can name it; its actions carry `data-ask`. The `stacked` variant puts a 16:10 picture above the text, for the autumn grid.
 
 ### Price panel
 Paper, 1.5rem radius, 28px padding, soft shadow, sticky at lg: "From" label, price in Marcellus 3rem, the visitor-fee note, then the enquiry pair (primary and ghost).
 
 ### Phone enquiry bar
-Below lg only: a floating pill 12px from the sides and bottom (respecting the safe area), paper at 90% with blur, a hairline ink border at 10%, holding a primary pill "Ask about [journey on screen]" (or "Ask on WhatsApp") and a plain "Email" pill. It slides up out of view (140%, with opacity, 500ms ease-out-soft) while the opening is on screen and from the invitation down; it is `inert` when hidden, never appears without JavaScript, and does not animate under reduced motion.
+Below lg only: a floating pill 12px from the sides and bottom (respecting the safe area), paper at 90% with blur, a hairline ink border at 10%, holding a primary pill "Ask about [short journey name]" (or "Ask on WhatsApp") and a plain "Email" pill. A journey is named only after its panel has held the middle of the screen for 320ms, the label fades in (200ms), and the name clears when the visitor leaves that journey's season. It slides out of view (140%, with opacity, 500ms ease-out-soft) over the opening, from the invitation down, and while any `data-ask` element (a panel's buttons, the price panel, an empty season's invitation) is on screen, so it never doubles a visible button; it is `inert` when hidden, never appears without JavaScript, and does not animate under reduced motion.
 
 ### Invitation and footer
 The invitation is a scene over the monks film: signboard heading, a plain paragraph, the light and glass enquiry pair, and WhatsApp and email written out in Marcellus 1.5rem under parchment Label-wide terms. The footer continues the night: wordmark, the price and student-project notes, and the folding credits.
 
 ### Motion
 One system (`MotionRoot`), all on `--ease-out-soft` cubic-bezier(0.16, 1, 0.3, 1):
-- **Inertial scroll**: Lenis, lerp 0.085, anchor offset -8px.
+- **Inertial scroll**: Lenis, lerp 0.13, anchor offset -8px, anchor jumps 0.9s.
 - **Rise** (opening lines): from 32px down and 10px blur, 1.6s, delays 200, 380, 640, 1000ms.
 - **Reveal**: from 28px down and 8px blur when 10% in view (6% bottom margin); opacity and blur 1.1s, movement 1.3s; siblings stagger by 110 to 160ms.
 - **Unroll**: `--unroll` runs 0 to 1 as a verse's top rises from 88% to 38% of the viewport; the lower rod travels down and the sheet is clipped to it (`clip-path: inset(0 -1rem calc((1 - var(--unroll)) * (100% - 2px)) -1rem)`), like the great thangka let down at dawn.

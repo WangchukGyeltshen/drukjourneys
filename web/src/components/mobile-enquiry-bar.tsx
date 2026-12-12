@@ -5,17 +5,24 @@ import { LeaveIcon } from '@/components/arrow-icon'
 import { enquiryFor } from '@/lib/contact'
 
 type Trip = { title: string; durationDays: number }
+type Named = Trip & { short: string; season?: string }
+
+// How long a journey must hold the middle of the screen before the bar names it,
+// so a quick scroll past does not flick the label (or send the wrong trip).
+const SETTLE_MS = 320
 
 /**
  * On phones and small tablets, a bar at the bottom of the screen keeps the
  * enquiry within thumb reach on a long page. It stays out of the way over the
- * opening scene and from the invitation down, which carry the same buttons.
- * On the home page it names the journey on screen; on a journey's page, that
- * journey. Without JavaScript it never appears, and nothing is lost.
+ * opening scene, from the invitation down, and whenever a journey's own
+ * buttons are on screen, so the same button never shows twice. On the home
+ * page it names the journey being read, by its short name, and keeps that
+ * name until the visitor leaves the journey's season; on a journey's page, it
+ * names that journey. Without JavaScript it never appears, and nothing is lost.
  */
-export function MobileEnquiryBar({ trip }: { trip?: Trip }) {
+export function MobileEnquiryBar({ trip }: { trip?: Trip & { shortTitle?: string } }) {
   const [visible, setVisible] = useState(false)
-  const [inView, setInView] = useState<Trip | undefined>(undefined)
+  const [inView, setInView] = useState<Named | undefined>(undefined)
 
   useEffect(() => {
     const hero = document.querySelector('[data-hero]')
@@ -24,41 +31,76 @@ export function MobileEnquiryBar({ trip }: { trip?: Trip }) {
 
     let heroInView = true
     let closingReached = false
+    const asksInView = new Set<Element>()
+    const update = () => setVisible(!heroInView && !closingReached && asksInView.size === 0)
+
     const edges = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === hero) heroInView = entry.isIntersecting
         else closingReached = entry.isIntersecting || entry.boundingClientRect.top < 0
       }
-      setVisible(!heroInView && !closingReached)
+      update()
     })
     edges.observe(hero)
     edges.observe(closing)
 
-    // A journey counts as on screen while it crosses the middle band of the screen.
-    const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-journey]'))
-    const current = new Set<HTMLElement>()
-    const journeys = new IntersectionObserver(
+    // A journey's own enquiry buttons (marked data-ask) take over while they are on screen.
+    const asks = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) asksInView.add(entry.target)
+        else asksInView.delete(entry.target)
+      }
+      update()
+    })
+    document.querySelectorAll('[data-ask]').forEach((el) => asks.observe(el))
+
+    // A journey counts as being read while it crosses the middle band of the screen.
+    let settle = 0
+    const panels = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          if (!entry.isIntersecting) continue
           const el = entry.target as HTMLElement
-          if (entry.isIntersecting) current.add(el)
-          else current.delete(el)
+          window.clearTimeout(settle)
+          settle = window.setTimeout(() => {
+            setInView({
+              title: el.dataset.journeyTitle ?? '',
+              short: el.dataset.journey ?? '',
+              durationDays: Number(el.dataset.journeyDays),
+              season: el.dataset.journeySeason,
+            })
+          }, SETTLE_MS)
         }
-        const el = [...current][0]
-        setInView(el ? { title: el.dataset.journey ?? '', durationDays: Number(el.dataset.journeyDays) } : undefined)
       },
       { rootMargin: '-40% 0px -40% 0px' },
     )
-    panels.forEach((panel) => journeys.observe(panel))
+    document.querySelectorAll('[data-journey]').forEach((el) => panels.observe(el))
+
+    // Leaving the named journey's season clears the name again.
+    const seasons = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const id = entry.target.id
+          setInView((named) => (named && named.season !== id ? undefined : named))
+        }
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    )
+    document.querySelectorAll('#seasons > section[id]').forEach((el) => seasons.observe(el))
 
     return () => {
+      window.clearTimeout(settle)
       edges.disconnect()
-      journeys.disconnect()
+      asks.disconnect()
+      panels.disconnect()
+      seasons.disconnect()
     }
   }, [])
 
-  const named = trip ?? inView
+  const named: Named | undefined = trip ? { ...trip, short: trip.shortTitle ?? trip.title } : inView
   const links = enquiryFor(named)
+  const label = named ? `Ask about ${named.short}` : 'Ask on WhatsApp'
 
   return (
     <div
@@ -70,7 +112,10 @@ export function MobileEnquiryBar({ trip }: { trip?: Trip }) {
     >
       <div className="mx-auto flex max-w-xl items-center gap-1.5">
         <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="pill pill-primary min-w-0 flex-1 px-4">
-          <span className="truncate">{named ? `Ask about ${named.title}` : 'Ask on WhatsApp'}</span>
+          {/* Keyed, so a new name fades in rather than snapping. */}
+          <span key={label} className="label-in whitespace-nowrap">
+            {label}
+          </span>
           <LeaveIcon />
           <span className="sr-only"> on WhatsApp (opens WhatsApp)</span>
         </a>

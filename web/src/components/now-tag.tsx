@@ -1,7 +1,7 @@
 'use client'
 
-import { useSyncExternalStore, type ReactNode } from 'react'
-import { seasonForMonth } from '@/lib/seasons'
+import { useSyncExternalStore } from 'react'
+import { seasonForMonth, type SeasonId } from '@/lib/seasons'
 
 // The month does not change while the page is open, so there is nothing to subscribe to.
 const subscribe = () => () => {}
@@ -24,15 +24,30 @@ export function NowTag({ months }: { months: readonly number[] }) {
   )
 }
 
+type SeasonStop = { id: SeasonId; name: string; hasJourneys: boolean }
+
 /**
- * A link to the chapter of the season it is now. Before the month is known,
- * and without JavaScript, it goes to the start of the seasons.
+ * A link to the journeys of the season it is now. When this season has no
+ * journey of its own, it goes on round the year to the next season that has,
+ * and says so, so the main way in never ends on an empty chapter. Before the
+ * month is known, and without JavaScript, it goes to the start of the seasons.
  */
-export function NowLink({ className, children }: { className?: string; children: ReactNode }) {
+export function NowLink({ className, seasons }: { className?: string; seasons: readonly SeasonStop[] }) {
   const month = useSyncExternalStore(subscribe, currentMonth, noMonth)
+  if (!month) {
+    return (
+      <a href="#seasons" className={className}>
+        See the journeys of the year
+      </a>
+    )
+  }
+  const now = seasons.findIndex((season) => season.id === seasonForMonth(month))
+  const ahead = seasons.map((_, step) => seasons[(now + step) % seasons.length])
+  const target = ahead.find((season) => season.hasJourneys) ?? seasons[now]
+  const isNow = target.id === seasons[now].id
   return (
-    <a href={month ? `#${seasonForMonth(month)}` : '#seasons'} className={className}>
-      {children}
+    <a href={`#${target.id}`} className={className}>
+      {isNow ? 'See this season\u2019s journeys' : `See journeys from ${target.name.toLowerCase()}`}
     </a>
   )
 }

@@ -7,6 +7,14 @@
 export const WHATSAPP_NUMBER = '97500000000' // country code first, digits only
 export const CONTACT_EMAIL = 'hello@drukjourneys.example'
 
+/**
+ * Where visitors can read the current government visitor fee. The site never
+ * states the amount itself, because it changes; it points to the official
+ * source instead. OWNER TO CHECK that this is still the Department of
+ * Tourism's own site and, if there is one, use its page about the fee.
+ */
+export const VISITOR_FEE_URL = 'https://www.bhutan.travel'
+
 const GENERAL_MESSAGE = 'Hello DrukJourneys, I would like to plan a trip to Bhutan.'
 
 export function whatsappLink(message: string = GENERAL_MESSAGE): string {

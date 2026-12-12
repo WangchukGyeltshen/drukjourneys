@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { NowLink, NowTag } from '@/components/now-tag'
 import { WindowFrame } from '@/components/window-frame'
+import { PACKAGES } from '@/lib/packages'
 import { PHOTOS, type Photo } from '@/lib/photos'
-import { getSeason, type SeasonId } from '@/lib/seasons'
+import { SEASONS, getSeason, type SeasonId } from '@/lib/seasons'
 
 // Which picture each season shows in its window. The window of the current
 // season is the tall one and opens first; globals.css arranges the grid from
@@ -14,7 +15,18 @@ const WINDOWS: { season: SeasonId; photo: Photo; focus?: string }[] = [
   { season: 'winter', photo: PHOTOS.cranes, focus: '50% 40%' },
 ]
 
+/** The season's "good for" line, so the windows say which season suits which trip. */
+function goodFor(facts: readonly { label: string; text: string }[]) {
+  return facts.find((fact) => fact.label === 'Good for')?.text
+}
+
 export function SeasonWindows() {
+  // Which seasons hold the full panel of at least one journey.
+  const stops = SEASONS.map((season) => ({
+    id: season.id,
+    name: season.name,
+    hasJourneys: PACKAGES.some((pkg) => pkg.seasons[0] === season.id),
+  }))
   return (
     <section id="windows" aria-labelledby="windows-heading" className="relative">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 pb-24 pt-10 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:items-center lg:gap-16 lg:pb-36">
@@ -27,7 +39,7 @@ export function SeasonWindows() {
             you want to travel in.
           </p>
           <div className="mt-8">
-            <NowLink className="pill pill-primary">See this season&rsquo;s journeys</NowLink>
+            <NowLink className="pill pill-primary" seasons={stops} />
           </div>
         </div>
 
@@ -52,6 +64,11 @@ export function SeasonWindows() {
                       </span>
                       {season.name}
                       <NowTag months={season.monthNumbers} />
+                      {goodFor(season.facts) ? (
+                        <span className="hidden max-w-[16rem] pb-0.5 font-sans text-sm leading-snug text-muted sm:block">
+                          {goodFor(season.facts)}
+                        </span>
+                      ) : null}
                     </span>
                   </Link>
                 </li>

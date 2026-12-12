@@ -8,31 +8,34 @@ import type { TourPackage } from '@/lib/packages'
 /**
  * One journey inside its season: a framed picture and a ruled label that
  * puts when, how long, the price and any permit in the same places on every
- * journey, so they compare at a glance. The data attributes tell the phone
- * enquiry bar which journey is on screen.
+ * journey, so they compare at a glance. Stacked, the picture sits above the
+ * label, for panels set side by side. The data attributes tell the phone
+ * enquiry bar which journey is on screen, and where its own buttons are.
  */
-export function JourneyPanel({ pkg }: { pkg: TourPackage }) {
+export function JourneyPanel({ pkg, stacked = false }: { pkg: TourPackage; stacked?: boolean }) {
   const ask = enquiryFor(pkg)
   return (
     <article
       id={`journey-${pkg.id}`}
-      data-journey={pkg.title}
+      data-journey={pkg.shortTitle}
+      data-journey-title={pkg.title}
       data-journey-days={pkg.durationDays}
-      className="grid scroll-mt-24 gap-7 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-12"
+      data-journey-season={pkg.seasons[0]}
+      className={`grid scroll-mt-24 gap-7 ${stacked ? '' : 'sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-12'}`}
     >
       {pkg.photo ? (
         <Link href={`/packages/${pkg.id}`} tabIndex={-1} aria-hidden="true" suppressHydrationWarning className="reveal group block self-start">
           <WindowFrame
             photo={pkg.photo}
             decorative
-            sizes="(min-width: 1024px) 460px, (min-width: 640px) 40vw, 100vw"
-            className="slim aspect-[4/3]"
+            sizes={stacked ? '(min-width: 1024px) 600px, 100vw' : '(min-width: 1024px) 460px, (min-width: 640px) 40vw, 100vw'}
+            className={`slim ${stacked ? 'aspect-[16/10]' : 'aspect-[4/3]'}`}
           />
         </Link>
       ) : null}
       <div suppressHydrationWarning className="reveal" style={{ ['--d' as string]: '120ms' }}>
         <h4 className="font-display text-3xl leading-tight text-balance sm:text-4xl">
-          <Link href={`/packages/${pkg.id}`} className="underline-offset-[6px] hover:text-kemar hover:underline">
+          <Link href={`/packages/${pkg.id}`} className="inline-block py-1 underline-offset-[6px] hover:text-kemar hover:underline">
             {pkg.title}
           </Link>
         </h4>
@@ -58,7 +61,7 @@ export function JourneyPanel({ pkg }: { pkg: TourPackage }) {
             Needs a special permit. We arrange it with you.
           </p>
         ) : null}
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div data-ask className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a href={ask.whatsapp} target="_blank" rel="noopener noreferrer" className="pill pill-primary">
             Ask about this journey
             <LeaveIcon />

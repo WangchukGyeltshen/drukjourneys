@@ -1,3 +1,4 @@
+import { SeasonMarker } from '@/components/season-marker'
 import type { Metadata } from 'next'
 import { Dusk } from '@/components/dusk'
 import { HomeHero } from '@/components/home-hero'
@@ -34,6 +35,7 @@ export default function HomePage() {
           />
         ))}
       </div>
+      <SeasonMarker seasons={SEASONS.map(({ id, name }) => ({ id, name }))} />
       <JourneyIndex />
       <BeforeYouAsk />
       <Invitation />

@@ -15,7 +15,7 @@ export function HomeHero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(26_17_12/0.35),rgb(26_17_12/0.72))]" />
         {/* The foot of the opening darkens to night, where the dusk below begins, so there is no seam. */}
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-b from-transparent to-night" />
-        <figcaption className="absolute right-4 top-20 z-10 max-w-[14rem] text-right text-sm text-white/75 sm:bottom-7 sm:left-8 sm:right-auto sm:top-auto sm:max-w-[60%] sm:text-left">
+        <figcaption className="media-caption absolute right-4 top-20 z-10 max-w-[14rem] text-right sm:bottom-7 sm:left-8 sm:right-auto sm:top-auto sm:max-w-[60%] sm:text-left">
           <span className="sr-only">{film.alt}. </span>
           {film.caption}
         </figcaption>

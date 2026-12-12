@@ -22,6 +22,8 @@ export type TourPackage = {
   /** Used in the page address, so keep it short, lowercase and unique. */
   id: string
   title: string
+  /** A short name for tight places, such as the phone enquiry bar. */
+  shortTitle: string
   description: string
   /** Every dzongkhag (district) the trip visits, in the order the trip reaches them. */
   dzongkhags: readonly string[]
@@ -38,12 +40,27 @@ export type TourPackage = {
   requiresSpecialPermit: boolean
   /** A licensed photograph, credited in the footer through lib/photos.ts. */
   photo: Photo | null
+  /**
+   * The verse that opens the journey's page, in the voice of the place.
+   * Without one, a cultural or festival journey borrows its season's verse
+   * and a trek opens without a verse. OWNER TO CHECK.
+   */
+  verse?: readonly string[]
+  /**
+   * Trek details, shown on the journey's page only when filled in.
+   * OWNER TO FILL: leave them out rather than guess.
+   */
+  difficulty?: string
+  highestPoint?: string
+  /** A few lines outlining the days, in order. */
+  outline?: readonly string[]
 }
 
 export const PACKAGES: readonly TourPackage[] = [
   {
     id: 'paro-thimphu-cultural-explorer',
     title: 'Paro & Thimphu Cultural Explorer',
+    shortTitle: 'Cultural Explorer',
     description:
       "A classic introduction to Bhutan: Tiger's Nest Monastery, Thimphu's dzongs, and local markets.",
     dzongkhags: ['Paro', 'Thimphu'],
@@ -59,6 +76,7 @@ export const PACKAGES: readonly TourPackage[] = [
   {
     id: 'druk-path-trek',
     title: 'Druk Path Trek',
+    shortTitle: 'Druk Path Trek',
     description:
       'A moderate 6-day trek between Paro and Thimphu, passing high-altitude lakes and yak herder camps.',
     dzongkhags: ['Paro', 'Thimphu'],
@@ -70,10 +88,12 @@ export const PACKAGES: readonly TourPackage[] = [
     currency: 'USD',
     requiresSpecialPermit: false,
     photo: PHOTOS.jimilangTsho,
+    verse: ['Between Paro and Thimphu the old path climbs,', 'past still lakes and the herders\u2019 tents,', 'and comes down at last into the capital\u2019s valley.'],
   },
   {
     id: 'thimphu-tshechu-festival-tour',
     title: 'Thimphu Tshechu Festival Tour',
+    shortTitle: 'Tshechu Tour',
     description:
       'Timed to the annual Thimphu Tshechu mask-dance festival, with cultural sightseeing around the capital.',
     dzongkhags: ['Thimphu'],
@@ -89,6 +109,7 @@ export const PACKAGES: readonly TourPackage[] = [
   {
     id: 'snowman-trek',
     title: 'Snowman Trek',
+    shortTitle: 'Snowman Trek',
     description:
       "One of the world's most difficult treks, crossing remote high-altitude passes in northern Bhutan.",
     dzongkhags: ['Gasa'],
@@ -100,6 +121,7 @@ export const PACKAGES: readonly TourPackage[] = [
     currency: 'USD',
     requiresSpecialPermit: true,
     photo: PHOTOS.jomolhari,
+    verse: ['Above the last village the path keeps climbing,', 'pass after pass, higher than the clouds,', 'and the snow peaks keep their own counsel.'],
   },
 ]
 
