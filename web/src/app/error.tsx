@@ -15,16 +15,16 @@ export default function ErrorPage({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold tracking-tight">
+      <h1 className="font-display text-4xl leading-tight text-balance sm:text-5xl">
         We could not load this page
       </h1>
       <p className="mt-3 max-w-prose text-lg text-muted">
-        The package service did not respond. It may still be starting up, so try again in a moment.
+        Something went wrong while loading it. Try again, and if it keeps happening, the home page still has every journey.
       </p>
       <button
         type="button"
         onClick={() => retry()}
-        className="mt-6 min-h-11 bg-brand px-5 py-2 text-base font-semibold text-white hover:bg-brand-deep"
+        className="pill pill-primary mt-8"
       >
         Try again
       </button>

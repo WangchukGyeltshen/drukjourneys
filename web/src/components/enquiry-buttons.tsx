@@ -1,33 +1,34 @@
+import { LeaveIcon } from '@/components/arrow-icon'
 import { enquiryFor } from '@/lib/contact'
 
 type EnquiryButtonsProps = {
   trip?: { title: string; durationDays: number }
-  /** "light" for pale backgrounds, "dark" for the dark story sections. */
+  /** "light" on the lime-wash wall, "dark" over a film or a dark scene. */
   tone?: 'light' | 'dark'
+  /** Label for the WhatsApp button. */
+  label?: string
+  className?: string
 }
 
-/** The two ways to ask about a trip: WhatsApp first, email as the alternative. */
-export function EnquiryButtons({ trip, tone = 'light' }: EnquiryButtonsProps) {
+/** The two ways to ask: WhatsApp first, email as the alternative. Both leave the page, and say so. */
+export function EnquiryButtons({ trip, tone = 'light', label = 'Ask on WhatsApp', className = '' }: EnquiryButtonsProps) {
   const links = enquiryFor(trip)
-  const secondary =
-    tone === 'dark'
-      ? 'border-white/40 text-white hover:bg-white/10'
-      : 'border-line text-ink hover:border-ink'
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className={`flex flex-wrap justify-center gap-3 ${className}`}>
       <a
         href={links.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-7 text-base font-semibold text-white transition-colors hover:bg-brand-deep"
+        className={`pill ${tone === 'dark' ? 'pill-light' : 'pill-primary'}`}
       >
-        Ask on WhatsApp
+        {label}
+        <LeaveIcon />
+        <span className="sr-only"> on WhatsApp (opens WhatsApp)</span>
       </a>
-      <a
-        href={links.email}
-        className={`inline-flex min-h-12 items-center justify-center rounded-full border px-7 text-base font-semibold transition-colors ${secondary}`}
-      >
-        Send an email
+      <a href={links.email} className={`pill ${tone === 'dark' ? 'pill-glass' : 'pill-ghost'}`}>
+        Email us
+        <LeaveIcon />
+        <span className="sr-only"> (opens your email app)</span>
       </a>
     </div>
   )

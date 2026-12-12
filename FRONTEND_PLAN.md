@@ -1,6 +1,6 @@
 # DrukJourneys frontend plan
 
-Where the Next.js frontend (`web/`) stands and what the owner wants it to become. Updated as decisions are made. Last updated 2026-12-12.
+Where the Next.js frontend (`web/`) stands and what the owner wants it to become. Updated as decisions are made. Last updated 2026-12-12 (the sacred year, walked).
 
 ## Direction (decided 2026-12-12)
 
@@ -14,25 +14,34 @@ DrukJourneys becomes a **static, story-driven showcase site** for a Bhutan tour 
 - **The effort goes into design.** The story-driven home page, motion, photography and video are the product.
 - **The old booking system is preserved**, not deleted: the git tag `v1-booking-system` marks the last version that had it, and its documents are in `docs/v1-booking-system/`.
 
-## Design language (decided)
+## Design language (evolved 2026-12-12: "the sacred year, walked")
 
-- **Soft and rounded.** Large rounded cards and photos, pill-shaped buttons and badges, brand blue for actions and accents, glacier and white page backgrounds, dark ink for the header on hover, for photo badges and for the dark story scenes.
-- **Minimal decoration.** Thin single-colour line art in the brand blue at low opacity: topographic contour lines in the margins and, blurred, behind the hero. Tried and dropped: strings of prayer flags, dzong drawings, a pinned scroll-scene hero, a scrolling ticker, fades between sections.
-- **Motion, used sparingly.** Scroll reveals, card hover lifts and image zoom, underline draw-in on links, split-text headline, a path that draws itself as you scroll, a slowly zooming still behind the video. Only opacity and transform animate, reduced motion is honoured, and infinite animations only run when the visitor has not asked for less motion.
-- **Navigation.** The header is transparent at rest and fills with the dark ink colour on hover or keyboard focus.
-- **Wide screens.** Content is capped at 72rem. From about 1400 px wide the margins carry the contour lines.
-- **Voice.** Editorial headings with one emphasised word, numbered labels (01, 02, 03) as a repeating detail, general wording with no invented figures, reviews or credits.
+The Dzong walls materials, softened into a slow pilgrimage. `DESIGN.md` describes the earlier Dzong walls version until it is refreshed. In short:
+
+- **A walk, not a brochure.** The page is walked like a kora: full-screen films and photographs dissolve into each other through feathered edges and dusk gradients (lime-wash paper, timber, kemar night), so no section ends in a hard line.
+- **Verses.** Short verses in Alegreya, alternating upright and italic lines, hang between two ochre rods like a thangka and unroll top to bottom as the visitor reaches them, the way the great thangka is let down at dawn. Nothing is pinned. The opening verse is a kora ring: its season lines run clockwise around "Here the year is walked, not counted." and the ring turns as the visitor scrolls.
+- **Bilingual signboard headings.** Dzongkha (Jomolhari) sits above the English heading (Marcellus). Body text is Alegreya Sans. The Dzongkha strings live in `web/src/lib/dzongkha.ts` and the owner checks them.
+- **Pills and glass.** Buttons are soft pills. The header floats: clear over a full-screen opening, dark glass once the visitor walks on. Photographs of journeys keep the timber window frames.
+- **Plain words for culture.** Each season explains its words (dzong, tshechu, cham, lhakhang, drubchen) in a short gloss marked with an ochre diamond.
+- **Voice.** The story parts speak as the place itself, in the third person. The practical and enquiry parts may say "we". No invented figures; festival months are given as "usually".
+- **Motion** (`web/src/components/motion-root.tsx`): Lenis smooth scrolling, content arriving out of a soft blur, scene media settling from a slight zoom, verses unrolling like a thangka, the opening kora ring turning, the season windows opening like shutters with the current season first. Films play only while in view and have a pause button. Visitors who ask for less motion get plain scrolling, stills instead of films, and everything already in place.
 
 ## Home page story (in order on the page)
 
-1. **Hero (done).** Interactive trip picker with a photo that changes with the chosen type.
-2. **Packages (done).** Rounded cards with category and length badges, price and permit badge, contour lines behind.
-3. **How it works (done).** Dark journey section with a path that draws itself: choose a trip, tell us your plans, we shape the trip, meet your guide.
-4. **Why Bhutan (done).** Dark video scene (13 seconds cut from four stock clips) with a headline, then three photo cards, all on one dark background.
-5. **Good to know (done).** Four notes: visitor fees, special permits, guide and vehicle, what to send us. No fee amounts or discount end dates.
-6. **Closing call to action (done).** Headline over a faded still with the WhatsApp and email buttons.
+1. **Opening.** A full-screen film of the kora at the Memorial Chorten, the Dzongkha name, "Walk the sacred year of Bhutan" and a scroll cue.
+2. **Opening verse.** "Here the year is walked, not counted…", with a line explaining what a kora is.
+3. **Four windows onto the year.** One window per season plus a maroon one for every journey. The current season is marked "Now"; a small script in the layout picks it before the first paint.
+4. **Four season scenes** (`web/src/lib/seasons.ts`). Each opens with a full-screen film or photograph, its signboard heading and verse, then the story, a plain-words gloss, a few facts and the journeys of that season, each with "Ask about this journey". Autumn, the tshechu season, is the high point, with the cham film. A season with no journey of its own invites a custom trip.
+5. **Every journey, on one sheet.** A ruled table of every journey, in the order of the year.
+6. **Before you ask.** Four practical notes: visitor fees, special permits, guide and vehicle, what to send.
+7. **Invitation.** "Plan your journey" over a film of young monks at study, with the WhatsApp and email buttons and the contact details written out.
+8. **Footer** with the film and photo credits the licences require, folded under "Film and photo credits".
 
-Removed from the story: the Sustainable Development Fee estimator and the reviews strip (both needed the backend). The fee can be explained in words with a link to the official source.
+Each journey page (`web/src/app/packages/[id]/page.tsx`) is a chapter of the same walk: a full-screen photograph, the season's verse, the description, the route, the facts, the price, related journeys and "Begin this journey". On phones a floating bar keeps "Ask on WhatsApp" and "Email" in reach and names the journey in view.
+
+Each trip in `web/src/lib/packages.ts` lists its `seasons` and a `when` line. Its full panel sits in the first season listed; in its other seasons it is a short row linking to that panel. A new trip appears in its chapters and in the table without other changes.
+
+Removed from the story earlier: the Sustainable Development Fee estimator and the reviews strip (both needed the backend).
 
 ## Work for the static pivot
 
@@ -57,12 +66,13 @@ Still to do, in this order:
 
 ## Assets and open questions
 
-- **Photos.** Only four package photos exist and the Cultural one is a two-picture collage. Wanted: a single Cultural photo and photos for Pilgrimage, Adventure and Wellness. Each needs a named source for a credit line before launch.
-- **Video.** The Why Bhutan video is cut from stock clips the owner supplied. Record the source of each clip before launch.
-- **Contact details.** WhatsApp number and email address are placeholders in `web/src/lib/contact.ts`.
+- **Photos.** All photos in `web/public/photos/`, for seasons and journeys, are licensed stand-ins from Wikimedia Commons, credited in the footer (`web/src/lib/photos.ts`). The old uncredited package photos were removed. Replace them with the agency's own photos when there are some.
+- **Films.** The four films in `web/public/video/` (kora, cham, courtyard dance, young monks) are short, muted, trimmed clips from Wikimedia Commons under CC BY and CC BY-SA, each with a poster image and credited in the footer (`web/src/lib/videos.ts`). The owner should check they are respectful to show. The older video in `web/public/story/` is unused: delete it, or record its sources if it comes back.
+- **Glosses and verses.** The plain-words glosses and the verses in `web/src/lib/seasons.ts` are marked OWNER TO CHECK.
+- **To check (owner):** the Dzongkha in `web/src/lib/dzongkha.ts`, the festival and crane months in `web/src/lib/seasons.ts`, and each trip's seasons in `web/src/lib/packages.ts`.
+- **Contact details.** WhatsApp number and email address are placeholders in `web/src/lib/contact.ts`. A production build prints a warning while they are still placeholders.
 - **Package data.** Titles, descriptions, prices and permit notes are copied from the current database. The owner should review them, since they become the content of the site.
 - **Project documents.** The SRS, PRD and SDD now live in `docs/v1-booking-system/` as the record of version 1. They do not describe the current site.
-- Set `experimental.agentUpgrade: false` in `web/next.config.ts` so `next dev` stops rewriting `web/AGENTS.md`.
 
 ## Standing rules for this frontend
 

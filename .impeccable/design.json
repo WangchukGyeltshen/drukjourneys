@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T15:00:00.000Z",
+  "title": "Design System: DrukJourneys",
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "neutral",
+        "displayName": "Lime-wash Wall",
+        "canonical": "oklch(94.8% 0.007 97)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262523",
+          "#43423f",
+          "#62615d",
+          "#83827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "wall-shade": {
+        "role": "neutral",
+        "displayName": "Wall Shade",
+        "canonical": "oklch(90.9% 0.010 93)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#43423d",
+          "#63615c",
+          "#84827c",
+          "#a6a5a0",
+          "#cac9c4",
+          "#f0eeea"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(97.3% 0.005 95)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423f",
+          "#62615e",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(22.8% 0.021 56)",
+        "tonalRamp": [
+          "#0f0a07",
+          "#2b231e",
+          "#49403a",
+          "#6a5f57",
+          "#8c8077",
+          "#aea39b",
+          "#d1c7c0",
+          "#f5ede7"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "oklch(43.3% 0.022 59)",
+        "tonalRamp": [
+          "#0f0a06",
+          "#2b231e",
+          "#494039",
+          "#6a5f56",
+          "#8c8077",
+          "#aea39a",
+          "#d1c7c0",
+          "#f5ede7"
+        ]
+      },
+      "kemar": {
+        "role": "primary",
+        "displayName": "Kemar Maroon",
+        "canonical": "oklch(35.4% 0.114 25)",
+        "tonalRamp": [
+          "#1e0101",
+          "#441110",
+          "#6b2b28",
+          "#954641",
+          "#ba6761",
+          "#d98e87",
+          "#f9b6af",
+          "#fde9e7"
+        ]
+      },
+      "kemar-deep": {
+        "role": "primary",
+        "displayName": "Kemar Deep",
+        "canonical": "oklch(27.6% 0.087 24)",
+        "tonalRamp": [
+          "#1c0203",
+          "#3e1816",
+          "#63322e",
+          "#8a4e49",
+          "#ae6f69",
+          "#ce948f",
+          "#eebbb6",
+          "#fee9e7"
+        ]
+      },
+      "ochre": {
+        "role": "secondary",
+        "displayName": "Ochre",
+        "canonical": "oklch(67.3% 0.128 74)",
+        "tonalRamp": [
+          "#130900",
+          "#342103",
+          "#593b07",
+          "#815812",
+          "#ac761b",
+          "#cc9b57",
+          "#ebc188",
+          "#feebd3"
+        ]
+      },
+      "ochre-text": {
+        "role": "secondary",
+        "displayName": "Ochre Text",
+        "canonical": "oklch(50.9% 0.103 70)",
+        "tonalRamp": [
+          "#130900",
+          "#361f00",
+          "#5b3a0a",
+          "#835716",
+          "#a7783c",
+          "#c69c6a",
+          "#e7c297",
+          "#feebd6"
+        ]
+      },
+      "parchment": {
+        "role": "secondary",
+        "displayName": "Parchment",
+        "canonical": "oklch(88.9% 0.047 86)",
+        "tonalRamp": [
+          "#100a01",
+          "#2c2412",
+          "#4b412a",
+          "#6c6044",
+          "#8e8164",
+          "#afa48a",
+          "#d2c8b2",
+          "#f6eedb"
+        ]
+      },
+      "timber": {
+        "role": "neutral",
+        "displayName": "Timber",
+        "canonical": "oklch(25.0% 0.031 48)",
+        "tonalRamp": [
+          "#110905",
+          "#2e221c",
+          "#4e3e36",
+          "#705d53",
+          "#927e73",
+          "#b3a197",
+          "#d6c5bd",
+          "#f9ebe4"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "oklch(18.6% 0.020 52)",
+        "tonalRamp": [
+          "#0c0705",
+          "#271e19",
+          "#443a34",
+          "#645850",
+          "#857870",
+          "#a89a92",
+          "#cbbeb6",
+          "#f0e3dc"
+        ]
+      },
+      "malachite": {
+        "role": "tertiary",
+        "displayName": "Malachite",
+        "canonical": "oklch(47.9% 0.078 161)",
+        "tonalRamp": [
+          "#000f07",
+          "#052d1c",
+          "#1e4c37",
+          "#376e54",
+          "#599074",
+          "#82b298",
+          "#abd5be",
+          "#d6f8e5"
+        ]
+      },
+      "vermilion": {
+        "role": "tertiary",
+        "displayName": "Vermilion",
+        "canonical": "oklch(52.1% 0.174 31)",
+        "tonalRamp": [
+          "#1e0100",
+          "#4a0802",
+          "#7c1204",
+          "#aa2f1d",
+          "#d25440",
+          "#f0806d",
+          "#fdb4a6",
+          "#ffe9e4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero h1 (2.9rem, 4.5rem sm, 6rem lg); journey page h1 3rem to 6rem."
+      },
+      "scene-title": {
+        "displayName": "Scene Title",
+        "purpose": "Season names over their scenes (3.75rem, 6rem sm); the invitation heading 3rem to 6rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, 2.25rem to 3.75rem; sub-sections 1.875rem to 2.25rem."
+      },
+      "story": {
+        "displayName": "Story",
+        "purpose": "Each season's story and the journey page's opening description, 1.5rem to 2rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Journey titles 1.875rem to 2.25rem; rows 1.25rem to 1.5rem; contact values 1.5rem."
+      },
+      "verse": {
+        "displayName": "Verse",
+        "purpose": "Alegreya verses, alternate lines italic, hung between ochre rods; season scenes clamp(1.25rem, 2.6vw, 2.35rem), left-aligned at the lower left."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section intros, muted."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; 1rem notes; 0.875rem captions over scenes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field terms, table heads, the Now tag, list heads. Never above a heading."
+      },
+      "label-wide": {
+        "displayName": "Label Wide",
+        "purpose": "Season months below the season name, the scroll cue, contact terms, the credits summary."
+      },
+      "button": {
+        "displayName": "Pill",
+        "purpose": "Pill button text."
+      },
+      "dzongkha": {
+        "displayName": "Dzongkha Line",
+        "purpose": "Upper half of a signboard heading, lang=\"dz\", aria-hidden, heading colour; other :lang(dz) text at line-height 1.9."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pill-glow",
+        "value": "0 12px 28px -14px rgb(74 16 16 / 0.8)",
+        "purpose": "Primary kemar pill."
+      },
+      {
+        "name": "frame-lift",
+        "value": "0 24px 48px -28px rgb(26 17 12 / 0.55)",
+        "purpose": "Window frames off the wall."
+      },
+      {
+        "name": "painted-rings",
+        "value": "0 0 0 2px #c4892a, 0 0 0 4px #2f6b4f, 0 0 0 6px #b8321f",
+        "purpose": "Window pane bands; slim frames 1.5px, 3px, 4.5px."
+      },
+      {
+        "name": "header-glass",
+        "value": "0 10px 30px -18px rgb(0 0 0 / 0.6); backdrop-filter: blur(14px) saturate(1.2) over rgb(26 17 12 / 0.9)",
+        "purpose": "Solid header once past the opening."
+      },
+      {
+        "name": "panel-lift",
+        "value": "0 30px 60px -34px rgb(26 17 12 / 0.45)",
+        "purpose": "Journey page price panel."
+      },
+      {
+        "name": "bar-lift",
+        "value": "0 18px 40px -16px rgb(26 17 12 / 0.45); backdrop-filter: blur(12px)",
+        "purpose": "Phone enquiry bar."
+      },
+      {
+        "name": "scene-glass",
+        "value": "backdrop-filter: blur(8px)",
+        "purpose": "Glass pill, film control, season labels."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-soft",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for all motion."
+      },
+      {
+        "name": "lenis",
+        "value": "lerp 0.085, anchors offset -8px",
+        "purpose": "Inertial scroll; off under reduced motion."
+      },
+      {
+        "name": "rise",
+        "value": "translateY(32px) blur(10px) to none, 1.6s; delays 200, 380, 640, 1000ms",
+        "purpose": "Opening lines on arrival."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0, translateY(28px), blur(8px) to none; opacity/filter 1.1s, transform 1.3s; IO threshold 0.1, rootMargin 0 0 -6% 0; stagger 110 to 160ms via --d",
+        "purpose": "Elements arriving as reached."
+      },
+      {
+        "name": "unroll",
+        "value": "--unroll 0 to 1 as the verse top rises from 88% to 38% of the viewport; clip-path to the travelling lower rod",
+        "purpose": "Verses let down like a thangka at dawn."
+      },
+      {
+        "name": "zoom",
+        "value": "scale 1.14 to 1 across the viewport pass",
+        "purpose": "Scene media marked data-zoom."
+      },
+      {
+        "name": "turn",
+        "value": "rotate -60deg to +90deg",
+        "purpose": "The kora ring turning clockwise as the opening verse passes."
+      },
+      {
+        "name": "shutter-open",
+        "value": "clip-path inset(-8px 50%) to inset(-8px), 1.1s, delay i * 120ms + 200ms, current season first",
+        "purpose": "Season windows opening."
+      },
+      {
+        "name": "cue-fall",
+        "value": "scaleY 0 to 1 from top, then 1 to 0 to bottom, 2.4s infinite",
+        "purpose": "Scroll cue line."
+      },
+      {
+        "name": "film-fade",
+        "value": "opacity 0 to 1, 1.4s on first playing",
+        "purpose": "Film over its still."
+      },
+      {
+        "name": "header-solid",
+        "value": "background, backdrop-filter, box-shadow 0.6s",
+        "purpose": "Header clear to glass past the hero end minus 96px."
+      },
+      {
+        "name": "pill-state",
+        "value": "colours 0.35s; hover translateY(-2px) 0.45s",
+        "purpose": "Pill hover and active."
+      },
+      {
+        "name": "window-hover",
+        "value": "image scale 1.045 over 1.4s; frame to kemar 500ms",
+        "purpose": "Window frames on hover."
+      },
+      {
+        "name": "bar-slide",
+        "value": "translateY(140%) and opacity, 500ms",
+        "purpose": "Phone enquiry bar; none under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations 0.01ms, delays 0; no Lenis, zoom, ring turn, unroll or film autoplay",
+        "purpose": "The still walk."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid #241a13; outline-offset: 3px",
+      "onDark": "outline-color: #fff inside .on-dark"
+    },
+    "contrast": [
+      {
+        "pair": "muted #5a4e45 on wall",
+        "ratio": 6.92
+      },
+      {
+        "pair": "ochre-text #8a5a12 on wall",
+        "ratio": 5.09
+      },
+      {
+        "pair": "white on kemar",
+        "ratio": 11.75
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "pill-primary",
+      "description": "The one main action at a decision point on the wall.",
+      "html": "<a class=\"ds-pill ds-pill-primary\" href=\"#\">Ask about this journey <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></a>",
+      "css": ":host{--color-wall:#efeee9;--color-ink:#241a13;--color-kemar:#6b1a1a;--color-kemar-deep:#4a1010;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-pill{display:inline-flex;min-height:3rem;align-items:center;justify-content:center;gap:.55rem;padding:0 1.6rem;border-radius:999px;font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:600;font-size:1.0625rem;letter-spacing:.01em;white-space:nowrap;text-decoration:none;transition:background-color .35s var(--ease),color .35s var(--ease),transform .45s var(--ease);}.ds-pill:hover{transform:translateY(-2px);}.ds-pill:active{transform:none;}.ds-pill:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}.ds-pill-primary{background:var(--color-kemar);color:#fff;box-shadow:0 12px 28px -14px rgb(74 16 16/.8);}.ds-pill-primary:hover{background:var(--color-kemar-deep);}"
+    },
+    {
+      "name": "Ghost Pill",
+      "kind": "button",
+      "refersTo": "pill-ghost",
+      "description": "The alternative beside a primary on the wall.",
+      "html": "<a class=\"ds-pill ds-pill-ghost\" href=\"#\">Email us</a>",
+      "css": ":host{--color-ink:#241a13;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-pill{display:inline-flex;min-height:3rem;align-items:center;justify-content:center;gap:.55rem;padding:0 1.6rem;border-radius:999px;font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:600;font-size:1.0625rem;letter-spacing:.01em;white-space:nowrap;text-decoration:none;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .45s var(--ease);}.ds-pill:hover{transform:translateY(-2px);}.ds-pill:active{transform:none;}.ds-pill:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}.ds-pill-ghost{border:1px solid rgb(36 26 19/.35);color:var(--color-ink);}.ds-pill-ghost:hover{border-color:var(--color-ink);background:var(--color-ink);color:#fff;}"
+    },
+    {
+      "name": "Light and Glass Pills",
+      "kind": "button",
+      "refersTo": "pill-light",
+      "description": "The enquiry pair over a dark scene: light primary, glass alternative.",
+      "html": "<div class=\"ds-scene\"><a class=\"ds-pill ds-pill-light\" href=\"#\">Ask on WhatsApp</a><a class=\"ds-pill ds-pill-glass\" href=\"#\">Email us</a></div>",
+      "css": ":host{--color-kemar:#6b1a1a;--color-parchment:#e8d9b8;--color-night:#1a110c;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-scene{display:flex;gap:12px;flex-wrap:wrap;padding:32px;background:radial-gradient(ellipse at center,#5a3a2a,var(--color-night));}.ds-pill{display:inline-flex;min-height:3rem;align-items:center;justify-content:center;padding:0 1.6rem;border-radius:999px;font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:600;font-size:1.0625rem;letter-spacing:.01em;white-space:nowrap;text-decoration:none;transition:background-color .35s var(--ease),color .35s var(--ease),transform .45s var(--ease);}.ds-pill:hover{transform:translateY(-2px);}.ds-pill:active{transform:none;}.ds-pill:focus-visible{outline:3px solid #fff;outline-offset:3px;}.ds-pill-light{background:#fff;color:var(--color-kemar);}.ds-pill-light:hover{background:var(--color-parchment);}.ds-pill-glass{border:1px solid rgb(255 255 255/.45);background:rgb(255 255 255/.08);backdrop-filter:blur(8px);color:#fff;}.ds-pill-glass:hover{background:#fff;color:var(--color-kemar);}"
+    },
+    {
+      "name": "Header Glass",
+      "kind": "nav",
+      "refersTo": "site-header-solid",
+      "description": "The floating header after the opening: dark glass, wordmark, glass and light small pills.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-wordmark\" href=\"#\">DrukJourneys</a><nav class=\"ds-nav\"><a class=\"ds-pill ds-pill-glass\" href=\"#\">Journeys</a><a class=\"ds-pill ds-pill-light\" href=\"#\">Plan your journey</a></nav></header>",
+      "css": ":host{--color-kemar:#6b1a1a;--color-parchment:#e8d9b8;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 32px;background:rgb(26 17 12/.9);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 30px -18px rgb(0 0 0/.6);}.ds-wordmark{font-family:Marcellus,Georgia,serif;font-size:1.5rem;letter-spacing:.025em;color:#fff;text-decoration:none;}.ds-nav{display:flex;gap:12px;}.ds-pill{display:inline-flex;min-height:2.75rem;align-items:center;padding:0 1.15rem;border-radius:999px;font-family:'Alegreya Sans',sans-serif;font-weight:600;font-size:1rem;text-decoration:none;transition:background-color .35s var(--ease),color .35s var(--ease),transform .45s var(--ease);}.ds-pill:hover{transform:translateY(-2px);}.ds-pill:active{transform:none;}.ds-header a:focus-visible{outline:3px solid #fff;outline-offset:3px;}.ds-pill-glass{border:1px solid rgb(255 255 255/.45);background:rgb(255 255 255/.08);color:#fff;}.ds-pill-glass:hover{background:#fff;color:var(--color-kemar);}.ds-pill-light{background:#fff;color:var(--color-kemar);}.ds-pill-light:hover{background:var(--color-parchment);}"
+    },
+    {
+      "name": "Season Window",
+      "kind": "card",
+      "refersTo": "window-frame",
+      "description": "Signature: a photograph in a timber frame with painted rings, its season label and the Now tag.",
+      "html": "<a class=\"ds-window\" href=\"#\"><span class=\"ds-frame\"><span class=\"ds-pane\"><svg viewBox=\"0 0 400 300\" preserveAspectRatio=\"xMidYMid slice\"><rect width=\"400\" height=\"300\" fill=\"#9fb6c8\"/><path d=\"M0 220 L90 140 L170 200 L260 110 L400 210 L400 300 L0 300Z\" fill=\"#4f6b4a\"/></svg></span></span><span class=\"ds-label\"><span lang=\"dz\" class=\"ds-dz\">སྟོན་ཀ</span>Autumn<span class=\"ds-now\">Now</span></span></a>",
+      "css": ":host{--color-paper:#f7f6f2;--color-ink:#241a13;--color-kemar:#6b1a1a;--color-ochre:#c4892a;--color-timber:#2e1d14;--color-malachite:#2f6b4f;--color-vermilion:#b8321f;--color-wall-shade:#e3e1da;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-window{position:relative;display:block;width:320px;aspect-ratio:4/3;text-decoration:none;}.ds-window:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;border-radius:4px;}.ds-frame{display:block;height:100%;box-sizing:border-box;background:var(--color-timber);padding:12px;border-radius:3px;box-shadow:0 24px 48px -28px rgb(26 17 12/.55);transition:background-color .5s;}.ds-window:hover .ds-frame{background:var(--color-kemar);}.ds-pane{position:relative;display:block;overflow:hidden;height:100%;background:var(--color-wall-shade);box-shadow:0 0 0 2px var(--color-ochre),0 0 0 4px var(--color-malachite),0 0 0 6px var(--color-vermilion);}.ds-pane svg{width:100%;height:100%;display:block;transition:transform 1.4s var(--ease);}.ds-window:hover .ds-pane svg{transform:scale(1.045);}.ds-label{position:absolute;left:0;bottom:0;background:rgb(247 246 242/.95);backdrop-filter:blur(8px);border-top-right-radius:.75rem;padding:6px 14px;font-family:Marcellus,Georgia,serif;font-size:1.25rem;color:var(--color-ink);}.ds-dz{font-family:Jomolhari,serif;font-size:1.125rem;color:var(--color-kemar);margin-right:8px;line-height:1.9;}.ds-now{display:inline-block;margin-left:8px;vertical-align:middle;background:var(--color-kemar);color:#fff;border-radius:999px;padding:2px 10px;font-family:'Alegreya Sans',sans-serif;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}"
+    },
+    {
+      "name": "Signboard Heading",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Dzongkha at 0.6em in the heading colour above the English; the Dzongkha is aria-hidden.",
+      "html": "<div class=\"ds-scene\"><h2 class=\"ds-bh\"><span lang=\"dz\" aria-hidden=\"true\" class=\"ds-bh-dz\">སྟོན་ཀ</span><span class=\"ds-bh-en\">Autumn</span></h2><p class=\"ds-months\">September to November</p></div>",
+      "css": ":host{--color-night:#1a110c;}.ds-scene{padding:40px;text-align:center;color:#fff;background:radial-gradient(ellipse at center,rgb(26 17 12/.6),var(--color-night));}.ds-bh{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:6rem;line-height:1;text-wrap:balance;}.ds-bh-dz{display:block;font-family:Jomolhari,serif;font-size:.6em;line-height:1.7;}.ds-bh-en{display:block;}.ds-months{margin:16px 0 0;font-family:'Alegreya Sans',sans-serif;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.3em;color:rgb(255 255 255/.8);}"
+    },
+    {
+      "name": "Verse",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Alegreya verse hung like a thangka between two ochre rods with diamond ends; alternate lines italic; a glow word in ochre text.",
+      "html": "<div class=\"ds-hung\"><span class=\"ds-rod ds-top\"></span><p class=\"ds-verse\"><span class=\"ds-line\">Here the year is <span class=\"ds-glow\">walked,</span> not counted.</span><span class=\"ds-line ds-it\">Snow on the passes, rain on the rice,</span></p><span class=\"ds-rod ds-bottom\"></span></div>",
+      "css": ":host{--color-ink:#241a13;--color-ochre:#c4892a;--color-ochre-text:#8a5a12;--color-wall:#efeee9;}.ds-hung{position:relative;max-width:36rem;margin:32px;}.ds-verse{margin:0;padding:1.4rem 0;font-family:'Alegreya',Georgia,serif;font-size:1.75rem;line-height:1.28;color:var(--color-ink);}.ds-line{display:block}.ds-it{font-style:italic}.ds-glow{color:var(--color-ochre-text)}.ds-rod{position:absolute;left:-.4rem;right:-.4rem;height:2px;background:var(--color-ochre)}.ds-rod::before,.ds-rod::after{content:'';position:absolute;top:50%;width:9px;height:9px;background:var(--color-ochre);transform:translateY(-50%) rotate(45deg)}.ds-rod::before{left:-5px}.ds-rod::after{right:-5px}.ds-top{top:0}.ds-bottom{bottom:0}"
+    },
+    {
+      "name": "Film Control",
+      "kind": "button",
+      "refersTo": "film-control",
+      "description": "The pause and play button placed last in every film scene, above its veil and text.",
+      "html": "<div class=\"ds-scene\"><button type=\"button\" class=\"ds-film\" aria-label=\"Pause the film\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/></svg></button></div>",
+      "css": ":host{--color-kemar:#6b1a1a;--color-night:#1a110c;}.ds-scene{position:relative;width:320px;height:180px;background:linear-gradient(to bottom,#6b4a36,var(--color-night));}.ds-film{position:absolute;right:16px;bottom:16px;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgb(255 255 255/.55);background:rgb(26 17 12/.45);backdrop-filter:blur(8px);color:#fff;cursor:pointer;transition:background-color .15s,color .15s;}.ds-film:hover,.ds-film:active{background:#fff;color:var(--color-kemar);}.ds-film:focus-visible{outline:3px solid #fff;outline-offset:3px;}"
+    },
+    {
+      "name": "Phone Enquiry Bar",
+      "kind": "custom",
+      "refersTo": "mobile-enquiry-bar",
+      "description": "Below lg: a floating pill naming the journey on screen, hidden over the opening and the invitation.",
+      "html": "<div class=\"ds-bar\"><a class=\"ds-pill ds-pill-primary\" href=\"#\"><span class=\"ds-trunc\">Ask about Snowman Trek</span><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></a><a class=\"ds-pill ds-pill-plain\" href=\"#\">Email</a></div>",
+      "css": ":host{--color-ink:#241a13;--color-kemar:#6b1a1a;--color-kemar-deep:#4a1010;--ease:cubic-bezier(0.16,1,0.3,1);}.ds-bar{display:flex;gap:6px;align-items:center;max-width:360px;padding:6px;border-radius:999px;border:1px solid rgb(36 26 19/.1);background:rgb(247 246 242/.9);backdrop-filter:blur(12px);box-shadow:0 18px 40px -16px rgb(26 17 12/.45);}.ds-pill{display:inline-flex;min-height:3rem;align-items:center;justify-content:center;gap:.55rem;padding:0 1rem;border-radius:999px;font-family:'Alegreya Sans',sans-serif;font-weight:600;font-size:1.0625rem;white-space:nowrap;text-decoration:none;transition:background-color .35s var(--ease),transform .45s var(--ease);}.ds-pill:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;}.ds-pill-primary{flex:1;min-width:0;background:var(--color-kemar);color:#fff;box-shadow:0 12px 28px -14px rgb(74 16 16/.8);}.ds-pill-primary:hover,.ds-pill-primary:active{background:var(--color-kemar-deep);}.ds-trunc{overflow:hidden;text-overflow:ellipsis;}.ds-pill-plain{color:var(--color-ink);}.ds-pill-plain:hover,.ds-pill-plain:active{background:rgb(36 26 19/.05);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Year Walked Like a Kora",
+    "overview": "The page is a slow pilgrimage through Bhutan's sacred calendar. It opens among pilgrims circling the Memorial Chorten, frames the year in a verse, offers four timber windows onto the seasons, then walks the seasons one by one, each arriving as a full-screen scene that rises out of the lime-wash wall and sinks back into it. Autumn's tshechu is the peak, over the cham film. The walk ends on the invitation over young monks at study, with the contact details written out, and the night of that scene runs on into the footer.\n\nThe materials are the dzong's, softened: chalk lime-wash with a plaster grain by day, timber and kemar night at the edges of every scene, ochre where the light catches, and rabsel window paint (ochre, malachite, vermilion) kept for the window frames. Nothing ends on a hard edge: dark scenes feather into the wall through long dusk gradients and masks, buttons are soft pills, and motion is slow and inertial. Verses in the place's own voice, set large in Alegreya, hang like thangkas and unroll as the visitor walks on. The world rejects the brochure grid of trip cards and the hard-edged blocks, square plaques and maroon bands of the first build.\n\nThe story parts speak as the place itself, in the third person; practical and enquiry copy may say \"we\". Nothing is invented: no figures, reply times or reviews, and festival months are always \"usually\".",
+    "keyCharacteristics": [
+      "One continuous ground: the grained lime-wash wall, with every dark scene feathered or dusked into it; no section carries its own background.",
+      "Full-screen scenes (film or photograph) under a night veil, each with a bilingual signboard title and a verse.",
+      "Verses in Alegreya, alternate lines italic, hung between two ochre rods like a thangka and unrolled top to bottom as they are reached; the opening verse turns as a kora ring instead. Nothing is pinned.",
+      "Timber window frames with three painted bands for every framed photograph.",
+      "Soft pill buttons: kemar primary, ghost on the wall, light and glass over dark scenes.",
+      "A floating header, clear over the opening, dark glass once the visitor walks on."
+    ],
+    "rules": [
+      {
+        "name": "The One Ground Rule",
+        "body": "The wall and its grain run under the whole page. A section never gets its own light background; depth and change come from scenes that feather in and out of the wall, never from a coloured band.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pigment Rule",
+        "body": "Malachite and vermilion appear only in a window pane's painted rings.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Ochre Rule",
+        "body": "Ochre (#c4892a) is a line, marker or dark-scene accent; ochre-coloured text on the wall is Ochre Text (#8a5a12).",
+        "section": "colors"
+      },
+      {
+        "name": "The Signboard Rule",
+        "body": "Dzongkha appears only as one half of a pair with English, like a Bhutanese signboard: above the English in a heading (`BilingualHeading`: scene titles and the invitation; the hero's Druk Yul line above its h1), or before the English in a season label. In headings it is `lang=\"dz\"` and `aria-hidden`, because the English carries the meaning for screen readers.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "Nothing small and uppercase sits above a heading. Wide-tracked labels may follow a heading (season months) or name a field; they never introduce one.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Seam Rule",
+        "body": "A dark scene meets the wall only through a feathered mask or a dusk gradient, never a hard edge.",
+        "section": "layout"
+      },
+      {
+        "name": "The Still Walk Rule",
+        "body": "Under `prefers-reduced-motion: reduce` there is no Lenis, no zoom, ring turn or unroll (verses hang fully open), no film autoplay, and every animation and transition runs at 0.01ms. Reveal and verse hiding exist only under `no-preference`, so nothing is ever hidden from a visitor who asked for less motion.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** let every dark scene meet the wall through `.scene-feather`, `.scene-feather-top`, a foot gradient to night or the Dusk (night, timber at 40%, transparent).",
+      "**Do** keep the wall (#efeee9) and its plaster grain as the only ground; let night (#1a110c) carry the dark.",
+      "**Do** set verses in Alegreya, alternate lines italic, hung between ochre rods; let them unroll, never pin them or resolve them word by word.",
+      "**Do** keep films muted, looping, in view only, over a real poster still, with a FilmControl placed last in the scene, and credited in `lib/videos.ts`.",
+      "**Do** set framed photographs in a window frame (12px or 7px timber, ochre, malachite and vermilion rings).",
+      "**Do** use soft pills: primary kemar on the wall, light and glass over dark scenes, ghost as the wall's alternative.",
+      "**Do** run all motion on cubic-bezier(0.16, 1, 0.3, 1) through MotionRoot, and keep reduced motion a complete, still page.",
+      "**Do** write the story parts as the place in the third person; let practical and enquiry copy say \"we\"; write festival months as \"usually\".",
+      "**Do** keep every Dzongkha string in `lib/dzongkha.ts` or the season data, paired with English, marked `lang=\"dz\"`, for the owner to check."
+    ],
+    "donts": [
+      "**Don't** end a section on a hard edge or give a section its own background colour or band.",
+      "**Don't** put eyebrow kickers or numbered labels above headings.",
+      "**Don't** use Dzongkha alone or as ornament; it is only ever the signboard half of an English pair.",
+      "**Don't** autoplay sound, autoplay films for reduced-motion visitors, or ship a film without its pause control and credit.",
+      "**Don't** use malachite or vermilion outside a window pane's rings.",
+      "**Don't** use hard or offset shadows; shadows are long, soft and night- or kemar-tinted.",
+      "**Don't** return to the first build's square plaques, kemar bands or brochure grid of trip cards.",
+      "**Don't** use brand blue, blue-sky hero treatments or contour-line decoration.",
+      "**Don't** use sacred or national emblems as decoration."
+    ]
+  }
+}

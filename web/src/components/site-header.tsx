@@ -1,34 +1,25 @@
 import Link from 'next/link'
-import { whatsappLink } from '@/lib/contact'
 
-// Transparent at rest so the header blends into the page, and filled with the
-// site's dark ink colour on hover. Keyboard focus does the same, so keyboard
-// users get the same dark bar and white focus rings.
+// The header floats over the page: clear over a full-screen opening, dark
+// glass once the visitor walks on (see .site-header in globals.css and the
+// motion root). The name, and two ways on: every journey, or plan one.
 export function SiteHeader() {
   return (
-    <header className="bg-transparent text-ink transition-colors duration-300 hover:bg-ink hover:text-white focus-within:bg-ink focus-within:text-white focus-within:[&_:focus-visible]:outline-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link href="/" className="font-display text-xl font-semibold tracking-tight">
+    <header className="site-header on-dark fixed inset-x-0 top-0 z-30">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8 sm:py-4">
+        <Link href="/" className="font-display text-xl tracking-wide text-white sm:text-2xl">
           DrukJourneys
         </Link>
-        <nav aria-label="Main">
-          <ul className="flex items-center gap-6">
-            <li>
-              <Link href="/" className="underline-offset-4 hover:underline">
-                Packages
-              </Link>
-            </li>
-            <li>
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep"
-              >
-                Enquire
-              </a>
-            </li>
-          </ul>
+        <nav aria-label="Main" className="flex items-center gap-2 sm:gap-3">
+          <Link href="/#journeys" className="pill pill-glass pill-sm">
+            Journeys
+          </Link>
+          <Link href="/#plan" className="pill pill-light pill-sm hidden sm:inline-flex">
+            Plan your journey
+          </Link>
+          <Link href="/#plan" className="pill pill-light pill-sm sm:hidden">
+            Plan
+          </Link>
         </nav>
       </div>
     </header>

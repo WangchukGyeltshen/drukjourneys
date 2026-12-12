@@ -4,10 +4,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EnquiryButtons } from "@/components/enquiry-buttons";
+import { Invitation } from "@/components/invitation";
+import { MobileEnquiryBar } from "@/components/mobile-enquiry-bar";
+import { Dusk } from "@/components/dusk";
+import { Verse } from "@/components/verse";
+import { WindowFrame } from "@/components/window-frame";
+import { SEASONS } from "@/lib/seasons";
 import { PACKAGES, getPackage } from "@/lib/packages";
 import {
   CATEGORY_LABELS,
   formatDuration,
+  formatPlaces,
   formatPrice,
 } from "@/lib/format";
 
@@ -20,15 +27,12 @@ function shortDescription(text: string): string {
   return `${text.slice(0, 157).replace(/\s+\S*$/, "")}...`;
 }
 
-// Every package page is built ahead of time from the list in lib/packages.
+// Every journey page is built ahead of time from the list in lib/packages.
 export function generateStaticParams() {
   return PACKAGES.map((pkg) => ({ id: pkg.id }));
 }
 
-// The package comes from a cached call, and the rest of the page already
-// waits for the request behind a Suspense boundary, so the title streams in
-// with it. If the API cannot be reached the page falls back to a generic
-// title instead of failing the whole page for the sake of a tab name.
+// The tab title and description come from the journey itself.
 export async function generateMetadata({
   params,
 }: {
@@ -38,27 +42,26 @@ export async function generateMetadata({
   try {
     const pkg = await getPackage(id);
     if (!pkg) {
-      return { title: "Package not found" };
+      return { title: "Journey not found" };
     }
     return { title: pkg.title, description: shortDescription(pkg.description) };
   } catch {
-    return { title: "Package details" };
+    return { title: "Journey details" };
   }
 }
 
 export default function PackagePage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6">
-      <Link href="/" className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4">
-        All packages
-      </Link>
-      {/* params is only known per request, so it is read behind this boundary. */}
-      <Suspense fallback={<DetailSkeleton />}>
-        <PackageDetail params={params} />
-      </Suspense>
-    </div>
+    // The id is read from the address; this boundary keeps the rest of the
+    // page shell ready while it is.
+    <Suspense fallback={<div className="h-[88svh] bg-night" aria-hidden="true" />}>
+      <PackageDetail params={params} />
+    </Suspense>
   );
 }
+
+const ROW = "grid grid-cols-[8rem_1fr] gap-4 border-b border-ink/15 py-4";
+const TERM = "pt-0.5 text-sm font-bold uppercase tracking-wider text-muted";
 
 async function PackageDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -66,72 +69,155 @@ async function PackageDetail({ params }: { params: Promise<{ id: string }> }) {
   if (!pkg) {
     notFound();
   }
+  const seasons = SEASONS.filter((s) => pkg.seasons.includes(s.id));
+  const first = seasons[0];
+  const related = PACKAGES.filter(
+    (other) => other.id !== pkg.id && other.seasons.some((s) => pkg.seasons.includes(s)),
+  ).slice(0, 3);
 
   return (
-    <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_20rem]">
-      <article>
-        {pkg.imageUrl ? (
-          <div className="reveal-window relative mb-6 aspect-[3/2] w-full overflow-hidden bg-line sm:aspect-[2/1]">
-            <Image
-              src={pkg.imageUrl}
-              alt={`${pkg.title}, ${pkg.dzongkhag}`}
-              fill
-              priority
-              sizes="(min-width: 1024px) 700px, 100vw"
-              className="object-cover"
-            />
-          </div>
-        ) : null}
-        <p className="text-base font-semibold text-muted">{CATEGORY_LABELS[pkg.category]}</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-          {pkg.title}
-        </h1>
-        <p className="mt-4 max-w-prose text-lg">{pkg.description}</p>
-
-        <dl className="mt-8 grid max-w-prose grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-line pt-6 text-base">
-          <dt className="font-semibold">Dzongkhag</dt>
-          <dd>{pkg.dzongkhag}</dd>
-          <dt className="font-semibold">Length</dt>
-          <dd>{formatDuration(pkg.durationDays)}</dd>
-          <dt className="font-semibold">Guide and vehicle</dt>
-          <dd>A licensed local guide and a vehicle come with every trip.</dd>
-          {pkg.requiresSpecialPermit ? (
-            <>
-              <dt className="font-semibold text-maroon">Permit</dt>
-              <dd className="font-medium text-maroon">This package requires a special permit.</dd>
-            </>
+    <>
+      <section data-hero aria-labelledby="journey-heading" className="on-dark relative h-[88svh] min-h-[34rem] overflow-hidden bg-night text-white">
+        <figure className="absolute inset-0">
+          {pkg.photo ? (
+            <div data-zoom suppressHydrationWarning className="absolute inset-0 will-change-transform">
+              <Image src={pkg.photo.src} alt={pkg.photo.alt} fill priority sizes="100vw" className="object-cover" />
+            </div>
           ) : null}
-        </dl>
-      </article>
-
-      <aside className="h-fit border border-line bg-paper p-6">
-        <p className="font-display text-3xl font-semibold">
-          {formatPrice(pkg.basePrice, pkg.currency)}
-        </p>
-        <p className="mt-1 text-base text-muted">package price</p>
-        <p className="mt-4 text-base">
-          Government fees for visitors are not part of this price. We explain them when you enquire.
-        </p>
-        <div className="mt-6 border-t border-line pt-6">
-          <p className="mb-3 font-semibold">Interested in this trip?</p>
-          <EnquiryButtons trip={pkg} />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(26_17_12/0.45),rgb(26_17_12/0.15)_35%,rgb(26_17_12/0.8))]" />
+          {pkg.photo ? (
+            <figcaption className="absolute right-4 top-24 z-10 max-w-[45%] text-right text-sm text-white/75 sm:right-8">
+              {pkg.photo.caption}
+            </figcaption>
+          ) : null}
+        </figure>
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-[14vh] sm:px-8">
+          <Link href="/#journeys" className="pill pill-glass pill-sm rise mb-8 self-start">
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <path d="M10 3 5 8l5 5" />
+            </svg>
+            All journeys
+          </Link>
+          <h1 id="journey-heading" className="rise max-w-4xl font-display text-5xl leading-[1.02] text-balance sm:text-8xl" style={{ ["--d" as string]: "150ms" }}>
+            {pkg.title}
+          </h1>
+          <p className="rise mt-5 text-xl text-parchment" style={{ ["--d" as string]: "300ms" }}>
+            {formatPlaces(pkg.dzongkhags)} · {formatDuration(pkg.durationDays)}
+          </p>
         </div>
-      </aside>
-    </div>
-  );
-}
+      </section>
 
-function DetailSkeleton() {
-  return (
-    <div className="mt-4">
-      <p role="status" className="sr-only">
-        Loading package
-      </p>
-      <div aria-hidden="true" className="space-y-4">
-        <div className="h-5 w-32 bg-line" />
-        <div className="h-10 w-3/4 bg-line" />
-        <div className="h-24 max-w-prose bg-line" />
+      <Dusk />
+      {first ? (
+        <section aria-label={`${first.name} in Bhutan`} className="px-4 pb-10 pt-4 sm:px-8">
+          <div className="mx-auto w-full max-w-7xl">
+            <div className="max-w-3xl">
+              <Verse lines={first.verse} className="font-verse text-[clamp(1.6rem,3.2vw,2.75rem)] leading-[1.28]" />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <div className="mx-auto grid w-full max-w-7xl gap-14 px-4 pb-28 pt-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
+        <article>
+          <p suppressHydrationWarning className="reveal max-w-3xl text-pretty font-display text-2xl leading-snug sm:text-[2rem]">{pkg.description}</p>
+
+          {pkg.dzongkhags.length > 1 ? (
+            <div suppressHydrationWarning className="reveal mt-16">
+              <h2 className="font-display text-3xl sm:text-4xl">The way</h2>
+              <ol className="mt-8 flex flex-wrap items-center gap-y-6">
+                {pkg.dzongkhags.map((place, index) => (
+                  <li key={place} className="flex items-center">
+                    <span className="flex flex-col items-center gap-2">
+                      <span aria-hidden="true" className="size-3.5 rotate-45 border-2 border-ochre bg-wall" />
+                      <span className="font-display text-xl">{place}</span>
+                    </span>
+                    {index < pkg.dzongkhags.length - 1 ? (
+                      <span aria-hidden="true" className="mx-4 mb-8 block h-px w-16 bg-[repeating-linear-gradient(to_right,var(--color-ochre)_0_6px,transparent_6px_12px)] sm:w-28" />
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+
+          <dl suppressHydrationWarning className="reveal mt-16 max-w-3xl border-t border-ink/25 text-base">
+            <div className={ROW}>
+              <dt className={TERM}>{seasons.length > 1 ? "Seasons" : "Season"}</dt>
+              <dd className="flex flex-wrap gap-x-5 gap-y-1">
+                {seasons.map((season) => (
+                  <span key={season.id}>
+                    <span lang="dz" className="mr-1.5 font-dz text-kemar">{season.dzongkha}</span>
+                    <a href={`/#${season.id}`} className="underline decoration-ochre decoration-2 underline-offset-[6px] hover:text-kemar">
+                      {season.name}
+                    </a>
+                  </span>
+                ))}
+              </dd>
+            </div>
+            <div className={ROW}>
+              <dt className={TERM}>When</dt>
+              <dd className="text-pretty">{pkg.when}</dd>
+            </div>
+            <div className={ROW}>
+              <dt className={TERM}>Days</dt>
+              <dd className="tabular-nums">{formatDuration(pkg.durationDays)}</dd>
+            </div>
+            <div className={ROW}>
+              <dt className={TERM}>Style</dt>
+              <dd>{CATEGORY_LABELS[pkg.category]}</dd>
+            </div>
+            <div className={ROW}>
+              <dt className={TERM}>Guide</dt>
+              <dd className="text-pretty">A licensed local guide and a vehicle come with every journey.</dd>
+            </div>
+            {pkg.requiresSpecialPermit ? (
+              <div className={ROW}>
+                <dt className={TERM}>Permit</dt>
+                <dd className="flex items-center gap-3 font-medium">
+                  <span aria-hidden="true" className="inline-block size-2.5 shrink-0 rotate-45 bg-ochre" />
+                  Needs a special permit. We arrange it with you.
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+        </article>
+
+        <aside suppressHydrationWarning className="reveal h-fit rounded-3xl bg-paper p-7 shadow-[0_30px_60px_-34px_rgb(26_17_12/0.45)] lg:sticky lg:top-28">
+          <p className="text-sm font-bold uppercase tracking-wider text-muted">From</p>
+          <p className="mt-1 font-display text-5xl tabular-nums">{formatPrice(pkg.basePrice, pkg.currency)}</p>
+          <p className="mt-4 text-pretty text-base text-muted">
+            Government visitor fees are not part of this price. We explain them for your dates when you ask.
+          </p>
+          <EnquiryButtons trip={pkg} label="Ask about this journey" className="mt-7 !justify-start" />
+        </aside>
       </div>
-    </div>
+
+      {related.length > 0 ? (
+        <section aria-labelledby="related-heading" className="mx-auto w-full max-w-7xl px-4 pb-28 sm:px-8">
+          <h2 id="related-heading" suppressHydrationWarning className="reveal font-display text-3xl sm:text-4xl">
+            Journeys in the same seasons
+          </h2>
+          <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((other, index) => (
+              <li key={other.id} suppressHydrationWarning className="reveal" style={{ ["--d" as string]: `${index * 110}ms` }}>
+                <Link href={`/packages/${other.id}`} className="group block">
+                  {other.photo ? (
+                    <WindowFrame photo={other.photo} decorative sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="slim aspect-[4/3]" />
+                  ) : null}
+                  <span className="mt-5 block font-display text-2xl group-hover:text-kemar">{other.title}</span>
+                  <span className="mt-1 block tabular-nums text-muted">
+                    {formatDuration(other.durationDays)} · from {formatPrice(other.basePrice, other.currency)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <Invitation trip={pkg} />
+      <MobileEnquiryBar trip={pkg} />
+    </>
   );
 }

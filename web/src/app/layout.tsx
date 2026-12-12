@@ -1,28 +1,42 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Noto_Serif_Tibetan, Source_Sans_3 } from "next/font/google";
+import { NOW_SCRIPT } from "@/lib/seasons";
+import { Alegreya, Alegreya_Sans, Jomolhari, Marcellus } from "next/font/google";
+import { MotionRoot } from "@/components/motion-root";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Headings: Marcellus, a flared face with the feel of lettering cut into
+// stone or timber.
+const display = Marcellus({
+  variable: "--font-marcellus",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
-const body = Source_Sans_3({
-  variable: "--font-source",
+// Body text: Alegreya Sans, a calm humanist face with calligraphic roots.
+const body = Alegreya_Sans({
+  variable: "--font-alegreya-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
-// Dzongkha is written in the Tibetan script, which the two Latin fonts above
-// do not contain. This font is only a fallback: the browser downloads it
-// when a page actually contains Tibetan-script characters, so visitors who
-// never see Dzongkha text never pay for it. Only the regular weight is
-// loaded: the variable version is over 700 kB because Tibetan glyphs are
-// complex, and bold is synthesised by the browser where needed.
-const dzongkha = Noto_Serif_Tibetan({
+// Verses: Alegreya, the calligraphic serif that Alegreya Sans was drawn
+// beside, so the two read as one hand.
+const verse = Alegreya({
+  variable: "--font-alegreya",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Dzongkha: Jomolhari, a typeface made for Dzongkha and named after the
+// mountain on Bhutan's northern border. Only the Tibetan-script letters are
+// loaded, and only when a page contains them.
+const dzongkha = Jomolhari({
   variable: "--font-dzongkha",
   subsets: ["tibetan"],
   weight: "400",
@@ -32,20 +46,28 @@ const dzongkha = Noto_Serif_Tibetan({
 
 export const metadata: Metadata = {
   title: {
-    default: "DrukJourneys: tours in Bhutan",
+    default: "DrukJourneys: a year of journeys in Bhutan",
     template: "%s | DrukJourneys",
   },
   description:
-    "Browse guided tour packages across Bhutan, with a licensed local guide and vehicle on every trip.",
+    "Journeys through Bhutan's year: spring and autumn tshechus, the green monsoon and the winter cranes, with a licensed local guide on every trip.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${dzongkha.variable} h-full antialiased`}>
+    // suppressHydrationWarning: the script below adds data-now and the js class to <html> before React loads.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${verse.variable} ${dzongkha.variable} h-full antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: NOW_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-40 focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
         >
           Skip to main content
         </a>
@@ -54,6 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <MotionRoot />
       </body>
     </html>
   );
