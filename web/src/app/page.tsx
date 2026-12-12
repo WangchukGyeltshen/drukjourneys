@@ -8,6 +8,8 @@ import { Reveal } from "@/components/reveal";
 import { SideContours } from "@/components/contour-lines";
 import { HowItWorks } from "@/components/how-it-works";
 import { WhyBhutan } from "@/components/why-bhutan";
+import { TravellerGuide } from "@/components/traveller-guide";
+import { ClosingCta } from "@/components/closing-cta";
 import { listPackages } from "@/lib/packages";
 import { PAGE_SIZE, parseFilters, toQuery, type RawSearchParams } from "@/lib/filters";
 
@@ -56,6 +58,8 @@ export default function HomePage({ searchParams }: { searchParams: Promise<RawSe
       </div>
       <HowItWorks />
       <WhyBhutan />
+      <TravellerGuide />
+      <ClosingCta />
     </>
   );
 }

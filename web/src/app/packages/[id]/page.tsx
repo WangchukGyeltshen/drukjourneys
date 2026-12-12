@@ -48,7 +48,7 @@ export async function generateMetadata({
 
 export default function PackagePage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6">
       <Link href="/" className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4">
         All packages
       </Link>
