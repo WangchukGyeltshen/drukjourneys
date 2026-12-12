@@ -1,12 +1,15 @@
+'use client'
+
 import Image from 'next/image'
 import { HeroCopy, HeroPromises } from '@/components/hero-copy'
 import { HeroLayout } from '@/components/hero-layout'
+import { useBrowseFilters } from '@/components/package-browser'
 import { TripPicker } from '@/components/trip-picker'
-import type { BrowseFilters } from '@/lib/filters'
 
-// The hero reads the visitor's choices from the URL, so it renders behind a
-// Suspense boundary on the home page. While it loads, this version shows the
-// same words and photo with an empty card, so the page does not jump.
+// The hero reads the visitor's choices from the address in the browser, so it
+// sits behind a Suspense boundary on the home page. The page is built ahead of
+// time with this version: the same words and photo with an empty card, so
+// nothing jumps when the real picker appears.
 export function HomeHeroFallback() {
   return (
     <HeroLayout
@@ -27,6 +30,8 @@ export function HomeHeroFallback() {
   )
 }
 
-export function HomeHero({ filters, showClear }: { filters: BrowseFilters; showClear: boolean }) {
+export function HomeHero() {
+  const filters = useBrowseFilters()
+  const showClear = Boolean(filters.dzongkhag || filters.category || filters.maxDurationDays)
   return <TripPicker filters={filters} showClear={showClear} />
 }

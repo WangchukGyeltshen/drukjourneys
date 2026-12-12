@@ -101,7 +101,7 @@ export const PACKAGES: readonly TourPackage[] = [
 ]
 
 /** The packages that match the filters, one page at a time. */
-export async function listPackages(filters: PackageFilters = {}) {
+export function listPackages(filters: PackageFilters = {}) {
   const pageSize = filters.pageSize && filters.pageSize > 0 ? filters.pageSize : 12
   const page = filters.page && filters.page > 0 ? filters.page : 1
 
