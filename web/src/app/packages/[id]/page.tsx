@@ -3,13 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BookTripPanel } from "@/components/book-trip-panel";
-import { getPackage, getPackageReviews } from "@/lib/api";
+import { PACKAGES, getPackage } from "@/lib/packages";
 import {
   CATEGORY_LABELS,
   formatDuration,
   formatPrice,
-  formatReviewDate,
 } from "@/lib/format";
 
 // Search engines show about 160 characters, so cut the description there,
@@ -19,6 +17,11 @@ function shortDescription(text: string): string {
     return text;
   }
   return `${text.slice(0, 157).replace(/\s+\S*$/, "")}...`;
+}
+
+// Every package page is built ahead of time from the list in lib/packages.
+export function generateStaticParams() {
+  return PACKAGES.map((pkg) => ({ id: pkg.id }));
 }
 
 // The package comes from a cached call, and the rest of the page already
@@ -90,7 +93,7 @@ async function PackageDetail({ params }: { params: Promise<{ id: string }> }) {
           <dt className="font-semibold">Length</dt>
           <dd>{formatDuration(pkg.durationDays)}</dd>
           <dt className="font-semibold">Guide and vehicle</dt>
-          <dd>A licensed local guide and a vehicle are assigned to your booking.</dd>
+          <dd>A licensed local guide and a vehicle come with every trip.</dd>
           {pkg.requiresSpecialPermit ? (
             <>
               <dt className="font-semibold text-maroon">Permit</dt>
@@ -98,10 +101,6 @@ async function PackageDetail({ params }: { params: Promise<{ id: string }> }) {
             </>
           ) : null}
         </dl>
-
-        <Suspense fallback={<p className="mt-12 text-muted">Loading reviews</p>}>
-          <Reviews id={id} />
-        </Suspense>
       </article>
 
       <aside className="h-fit border border-line bg-paper p-6">
@@ -110,46 +109,10 @@ async function PackageDetail({ params }: { params: Promise<{ id: string }> }) {
         </p>
         <p className="mt-1 text-base text-muted">package price</p>
         <p className="mt-4 text-base">
-          Your Sustainable Development Fee is calculated when you book and is added to this price.
+          Government fees for visitors are not part of this price. We explain them when you enquire.
         </p>
-        <Suspense fallback={<div aria-hidden="true" className="mt-6 h-40 border-t border-line pt-6" />}>
-          <BookTripPanel pkg={pkg} />
-        </Suspense>
       </aside>
     </div>
-  );
-}
-
-async function Reviews({ id }: { id: string }) {
-  const { reviews, averageRating, count } = await getPackageReviews(id);
-
-  return (
-    <section aria-labelledby="reviews-heading" className="mt-12 border-t border-line pt-8">
-      <h2 id="reviews-heading" className="font-display text-2xl font-semibold">
-        Reviews
-      </h2>
-      {count === 0 || averageRating === null ? (
-        <p className="mt-3 text-muted">No reviews yet.</p>
-      ) : (
-        <>
-          <p className="mt-3 text-lg">
-            <span className="font-semibold">{averageRating.toFixed(1)} out of 5</span>{" "}
-            <span className="text-muted">from {count} {count === 1 ? "review" : "reviews"}</span>
-          </p>
-          <ul className="mt-6 max-w-prose space-y-6">
-            {reviews.map((review) => (
-              <li key={review.id} className="border-l-4 border-line pl-4">
-                <p className="font-semibold">{review.packageRating} out of 5</p>
-                {review.packageComment ? <p className="mt-1">{review.packageComment}</p> : null}
-                <p className="mt-1 text-sm text-muted">
-                  {review.reviewerName}, {formatReviewDate(review.createdAt)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </section>
   );
 }
 

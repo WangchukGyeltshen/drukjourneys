@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { HeroCopy, HeroPromises } from '@/components/hero-copy'
 import { HeroLayout } from '@/components/hero-layout'
-import type { PackageCategory } from '@/lib/api'
+import type { PackageCategory } from '@/lib/packages'
 import type { BrowseFilters } from '@/lib/filters'
 import { CATEGORIES, CATEGORY_LABELS, DURATION_OPTIONS, DZONGKHAGS } from '@/lib/format'
 

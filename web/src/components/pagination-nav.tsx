@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Pagination } from '@/lib/api'
+import type { Pagination } from '@/lib/packages'
 
 function hrefFor(query: Record<string, string>, page: number): string {
   const params = new URLSearchParams(query)

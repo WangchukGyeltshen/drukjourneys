@@ -1,4 +1,4 @@
-import type { PackageCategory } from '@/lib/api'
+import type { PackageCategory } from '@/lib/packages'
 import { CATEGORIES, DURATION_OPTIONS, DZONGKHAGS } from '@/lib/format'
 
 export const PAGE_SIZE = 12

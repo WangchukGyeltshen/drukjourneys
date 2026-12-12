@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { TourPackage } from '@/lib/api'
+import type { TourPackage } from '@/lib/packages'
 import { CATEGORY_LABELS, formatDuration, formatPrice } from '@/lib/format'
 
 export function PackageCard({ pkg }: { pkg: TourPackage }) {

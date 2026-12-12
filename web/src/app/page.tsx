@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal";
 import { SideContours } from "@/components/contour-lines";
 import { HowItWorks } from "@/components/how-it-works";
 import { WhyBhutan } from "@/components/why-bhutan";
-import { listPackages } from "@/lib/api";
+import { listPackages } from "@/lib/packages";
 import { PAGE_SIZE, parseFilters, toQuery, type RawSearchParams } from "@/lib/filters";
 
 export const metadata: Metadata = {

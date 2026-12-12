@@ -1,4 +1,4 @@
-import type { PackageCategory } from '@/lib/api'
+import type { PackageCategory } from '@/lib/packages'
 
 export const CATEGORIES: readonly PackageCategory[] = [
   'CULTURAL',
