@@ -1,71 +1,61 @@
 # DrukJourneys frontend plan
 
-Where the Next.js frontend (`web/`) stands and what the owner wants it to become. Updated as decisions are made. Last updated 2026-12-11.
+Where the Next.js frontend (`web/`) stands and what the owner wants it to become. Updated as decisions are made. Last updated 2026-12-12.
+
+## Direction (decided 2026-12-12)
+
+DrukJourneys becomes a **static, story-driven showcase site** for a Bhutan tour agency. It is a starting point, so it stays simple.
+
+- **No online booking.** Visitors enquire, they do not book or pay on the site.
+- **No accounts.** No sign up, no sign in, no user menu.
+- **No personal documents.** Passports, visas and photos are never collected, so there is no personal data to protect.
+- **No backend needed to run the site.** Package information lives in a data file inside `web/`. The site can be hosted as plain static pages.
+- **Enquiries by WhatsApp and email links.** Buttons open WhatsApp or an email with the trip name already filled in. No form service, no server.
+- **The effort goes into design.** The story-driven home page, motion, photography and video are the product.
+- **The old booking system is preserved**, not deleted: a git tag marks the last version that had it (`v1-booking-system`), and the `server/` folder stays in the repository, unused by the website.
 
 ## Design language (decided)
 
-- **Soft and rounded.** Large rounded cards and photos, pill-shaped buttons and badges, brand blue for actions and accents, glacier and white page backgrounds, dark ink used for the header on hover and for photo badges.
-- **Minimal decoration.** Thin single-colour line art in the brand blue at low opacity. Chosen: topographic contour lines in the margins and, blurred, behind the hero, fading out at the top and bottom so nothing ends in a hard edge. Tried and dropped: strings of prayer flags, dzong drawings and a pinned scroll-scene hero.
-- **Motion, used sparingly.** Scroll reveals, card hover lifts and image zoom, underline draw-in on links, a split-text headline, a clip-path photo reveal on package pages, a short ease-in on booking pages. Only opacity and transform animate, everything honours reduced motion, and lighter versions apply on phones.
+- **Soft and rounded.** Large rounded cards and photos, pill-shaped buttons and badges, brand blue for actions and accents, glacier and white page backgrounds, dark ink for the header on hover, for photo badges and for the dark story scenes.
+- **Minimal decoration.** Thin single-colour line art in the brand blue at low opacity: topographic contour lines in the margins and, blurred, behind the hero. Tried and dropped: strings of prayer flags, dzong drawings, a pinned scroll-scene hero, a scrolling ticker, fades between sections.
+- **Motion, used sparingly.** Scroll reveals, card hover lifts and image zoom, underline draw-in on links, split-text headline, a path that draws itself as you scroll, a slowly zooming still behind the video. Only opacity and transform animate, reduced motion is honoured, and infinite animations only run when the visitor has not asked for less motion.
 - **Navigation.** The header is transparent at rest and fills with the dark ink colour on hover or keyboard focus.
 - **Wide screens.** Content is capped at 72rem. From about 1400 px wide the margins carry the contour lines.
-- **Voice (to apply as chapters are built).** Editorial section headings with one word in italics, and numbered labels (01, 02, 03) as a repeating detail.
+- **Voice.** Editorial headings with one emphasised word, numbered labels (01, 02, 03) as a repeating detail, general wording with no invented figures, reviews or credits.
 
-## Home page as a story (planned, in this order)
+## Home page story (in order on the page)
 
-Inspired by the way a friend's site moves from mood to proof to practical detail to booking. We take the structure only. Wording, photos and layout stay our own, and nothing is invented: figures, reviews and facts must come from real data or a named source.
+1. **Hero (done).** Interactive trip picker with a photo that changes with the chosen type.
+2. **Packages (done).** Rounded cards with category and length badges, price and permit badge, contour lines behind.
+3. **How it works (done, needs rewriting).** Dark journey section with a path that draws itself. It still describes the old booking flow (upload documents, pay, meet your guide). Rewrite it as the enquiry journey: choose a trip, tell us your plans, we shape the trip, meet your guide.
+4. **Why Bhutan (done).** Dark video scene (13 seconds cut from four stock clips) with a headline, then three photo cards, all on one dark background.
+5. **Traveller's guide (next).** What to expect and prepare. Use only facts from our own site or with a named source. Do not state fee amounts or discount end dates.
+6. **Closing call to action.** One last prompt with the WhatsApp and email buttons.
 
-1. **Hero (done).** Interactive trip picker with a photo that changes with the chosen type, and a link to the package list.
-2. **Packages (done).** Rounded cards with category and length badges, price row and permit badge; incomplete last row is centred.
-3. **Contour lines continued behind the package list (done).** Fainter than in the hero, so the page reads as one piece.
-4. **How it works (done).** A dark journey section: four chapters along one path that draws as you scroll, each with a photo or a small picture of the real screen.
-5. **Know your fee (parked until the backend is ready).** A plain explanation of the Sustainable Development Fee with a public estimator. The estimator needs backend work first, so it waits (see "Backend items found while on the frontend"). A text-only explanation can be built earlier if wanted.
-6. **Why Bhutan.** A short editorial statement in large type with one or two big photos. Drafted by Claude, edited by the owner.
-7. **Reviews.** A strip of real traveller reviews from the system. Check what review data the API returns before designing it.
-8. **Traveller's guide.** Documents we require (passport, visa, photo), permits, practical tips. Seasons and similar facts need a named source before they are written.
-9. **Closing call to action.** One last prompt that sends the visitor back to the picker.
+Removed from the story: the Sustainable Development Fee estimator and the reviews strip (both needed the backend). The fee can be explained in words with a link to the official source.
 
-Also considered, not scheduled: a day-by-day timeline on package pages (only if packages store an itinerary), a newsletter sign-up (needs backend work), and a full-width video band.
+## Work to do for the static pivot (in this order)
 
-## Backend items found while on the frontend (not started)
-
-- **SDF age boundary bug.** `server/src/sdf/rates.ts` gives half rate up to and including age 12. Public sources say the full rate starts at 12 and the half rate is for ages 6 to 11. Needs a one-character fix and a test update.
-- **Public group estimate endpoint.** `POST /sdf/calculate` handles one traveller. The estimator needs one call for several ages, using the existing group function.
-- **Unconfirmed rates.** Bangladeshi and Maldivian rates (Nu 1,200 in the table) are not confirmed by a source yet. The rate table is documented as placeholders. Leave these categories out of any public estimator until confirmed.
-- **Discount end date.** Public sources disagree (August 2027 or December 2029). The site must not state an end date.
+1. Tag the current state in git: `v1-booking-system`.
+2. Move the packages into a local data file and replace the API calls in `web/src/lib/api.ts`. Packages keep the same fields so the cards and pages keep working.
+3. Remove account and booking pages and code: `login`, `register`, `bookings`, the booking panel, fee summary, documents and payment helpers, the session and proxy code, the user menu.
+4. Add the contact action: WhatsApp and email buttons with the trip name filled in, on each package page, in the header and in the closing section. Needs the real WhatsApp number and email address from the owner.
+5. Rewrite "How it works" for enquiries and remove the booking wording across the site (hero promises, package page, footer).
+6. Finish the story: traveller's guide, closing call to action.
+7. Make the site fully static: remove the need for the API at build time and for runtime server features, so it can be exported as plain pages.
+8. Final polish: photo credits for the real photos, favicon and unused default images in `web/public`, accessibility and phone-width review, performance check of the video and images.
 
 ## Assets and open questions
 
-- **Photos.** Only four package photos exist. The Cultural package photo is two pictures side by side, so it is not used in the hero and looks like a collage on its card. Wanted: a single Cultural photo (for example Tiger's Nest), and photos for Pilgrimage, Adventure and Wellness so each hero choice shows its own picture. Each needs a named source for a credit line.
-- **Photo credits** shown under photos once the sources are known.
-- **Video.** Not required. A short, muted, looping clip could later sit in the "Why Bhutan" band or the closing call to action. If used: about 10 to 15 seconds, compressed to a few megabytes (NFR-9), with a still poster image and no sound. The footage must be the owner's own or licensed, with the source recorded. The hero stays photo-based because its photo changes with the visitor's choice.
-- Custom browser-tab icon and removal of the unused default images in `web/public`.
+- **Photos.** Only four package photos exist and the Cultural one is a two-picture collage. Wanted: a single Cultural photo and photos for Pilgrimage, Adventure and Wellness. Each needs a named source for a credit line before launch.
+- **Video.** The Why Bhutan video is cut from stock clips the owner supplied. Record the source of each clip before launch.
+- **Contact details.** WhatsApp number and email address, needed for step 4.
+- **Package data.** Titles, descriptions, prices and permit notes are copied from the current database. The owner should review them, since they become the content of the site.
+- **Project documents.** The SRS, PRD and SDD describe the booking system and will no longer match the website. Decide later whether to update them or keep them as the record of version 1.
 - Set `experimental.agentUpgrade: false` in `web/next.config.ts` so `next dev` stops rewriting `web/AGENTS.md`.
-
-## Done
-
-- Browse page with filters, pagination, photo cards; package detail page with reviews list; per-package page titles.
-- Register, sign in, sign out; sessions in httpOnly cookies; automatic refresh through a proxy; visitor IP forwarded so rate limits stay per visitor.
-- Dzongkha font as an on-demand fallback and a `<Dzongkha>` wrapper (no Dzongkha content yet).
-- Booking journey: book a trip, per-traveller Sustainable Development Fee, travel documents (passport, visa, photo), staff guide assignment, Stripe test card payment, confirmation with guide and vehicle, My bookings, and safe cancel for unpaid bookings. The journey is split into guided pages with a progress bar.
-- Home page redesign: interactive hero (type tiles, length, dzongkhag, photo that changes), restyled package cards and section header, contour-line decoration, transparent header, motion pass.
-- Next.js upgraded to 16.5.1 (fixes the critical advisories reported by `npm audit`).
-
-## Still planned, in the proposed order
-
-1. Finish the home page story above.
-2. Staff console: manage packages, guides and vehicles; assign guides; review documents; release a guide and vehicle when a trip ends. Staff work is currently done through API scripts.
-3. Reviews: writing a review for a confirmed booking; paginating the list.
-4. FAQ and support contact form, then footer links to them.
-5. Notifications inbox for travellers.
-6. Admin: reports and the document access log.
-7. Refunds, so paid bookings can be cancelled online (backend work first).
-8. Style pass over the remaining pages (fee, documents, payment, sign in, register) to match the new design language.
-9. End checks: accessibility and phone-width review of every page (NFR-7, NFR-8), a Content-Security-Policy header, remaining `npm audit fix` items, security notes update.
 
 ## Standing rules for this frontend
 
 - Mobile first, works without JavaScript where it reasonably can, visible focus, targets of at least 44 px, reduced motion respected.
-- The browser never calls the API directly; tokens stay in httpOnly cookies. No CORS rule is needed.
 - Check this Next.js version's own docs in `web/node_modules/next/dist/docs/` before writing Next.js code (see `web/AGENTS.md`).
 - Decoration is faint, aria-hidden and never carries meaning. No invented numbers, reviews or credits.
