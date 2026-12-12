@@ -2,7 +2,7 @@ import { SplitText } from '@/components/split-text'
 
 const PROMISES = [
   'A licensed local guide and a vehicle on every trip',
-  'Fee calculated before you pay',
+  'Visitor fees explained before you commit',
   'Special permits flagged up front',
 ]
 
@@ -18,8 +18,8 @@ export function HeroCopy() {
         <SplitText text="Find a trip in Bhutan" />
       </h1>
       <p className="mt-4 max-w-xl text-lg text-muted">
-        Choose a cultural tour, a festival or a high-altitude trek. Book online, upload your travel
-        documents and pay securely, all in one place.
+        Choose a cultural tour, a festival or a high-altitude trek, then tell us your plans and we
+        will shape the trip with you.
       </p>
     </div>
   )

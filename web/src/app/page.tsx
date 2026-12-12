@@ -37,8 +37,8 @@ export default function HomePage({ searchParams }: { searchParams: Promise<RawSe
                 Tour packages
               </h2>
               <p className="mt-3 max-w-xl text-lg text-muted">
-                The price shown is for the package. Your Sustainable Development Fee is added when you
-                book.
+                The price shown is for the package. Government visitor fees are not included, and we
+                explain them when you enquire.
               </p>
             </div>
             {/* The count needs the same request data as the list, so it streams in

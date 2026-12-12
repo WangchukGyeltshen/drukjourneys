@@ -4,10 +4,10 @@ import { Reveal } from '@/components/reveal'
 import { SideContours } from '@/components/contour-lines'
 
 /**
- * The booking journey told as four chapters along one path, in the order a
- * traveller meets them. Only things the site really does are promised, and the
- * small pictures are drawn from the real screens, with no invented names or
- * numbers.
+ * The enquiry journey told as four chapters along one path, in the order a
+ * traveller meets them. Only things the site really does are promised: no
+ * response times, prices or names are invented, and the message in step 2 is
+ * the same text the WhatsApp button pre-fills.
  */
 
 function Tick() {
@@ -40,28 +40,40 @@ const STEPS: {
 }[] = [
   {
     title: 'Choose a trip',
-    text: 'Pick a package, then say who is travelling and when. Your Sustainable Development Fee is worked out for each traveller before you pay anything.',
+    text: 'Browse the packages and pick the one that suits you, or just tell us what you have in mind and we will start from there.',
     scene: (
       <PhotoScene src="/packages/snowman-trek.jpg">
         <div className="rounded-2xl bg-paper p-4 text-ink shadow-xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted">Before you pay</p>
-          <p className="mt-1 font-display text-lg font-semibold">Fee worked out per traveller</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">Start here</p>
+          <p className="mt-1 font-display text-lg font-semibold">A package, or your own idea</p>
         </div>
       </PhotoScene>
     ),
   },
   {
-    title: 'Upload your documents',
-    text: 'Add a passport page, your visa and a photo for each traveller. Files are kept private and only the staff handling your booking can open them.',
+    title: 'Tell us your plans',
+    text: 'Message us on WhatsApp or by email. The trip name is already filled in, so you only add your dates and who is travelling.',
     scene: (
       <div className={PANEL}>
-        <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Documents for each traveller</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Your message</p>
+        <p className="mt-4 rounded-2xl rounded-tr-md bg-brand px-4 py-3 text-white">
+          Hello DrukJourneys, I am interested in the Druk Path Trek (6 days). Could you tell me more?
+        </p>
+        <p className="mt-3 text-sm text-white/60">Filled in for you when you press the button on a trip.</p>
+      </div>
+    ),
+  },
+  {
+    title: 'We shape the trip',
+    text: 'We reply with a plan for your dates: the route, the guide and vehicle, and the government visitor fees explained so nothing is a surprise.',
+    scene: (
+      <div className={PANEL}>
+        <p className="text-xs font-semibold uppercase tracking-wider text-white/60">What you get back</p>
         <ul className="mt-4 space-y-3">
-          {['Passport page', 'Visa', 'Photo'].map((name) => (
+          {['The route, day by day', 'A licensed guide and a vehicle', 'Visitor fees explained'].map((name) => (
             <li key={name} className="flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 text-ink">
               <Tick />
               <span className="font-medium">{name}</span>
-              <span className="ml-auto text-sm text-muted">Uploaded</span>
             </li>
           ))}
         </ul>
@@ -69,32 +81,12 @@ const STEPS: {
     ),
   },
   {
-    title: 'Pay securely',
-    text: 'Pay by card on a secure payment page. Your booking is confirmed as soon as the payment goes through.',
-    scene: (
-      <div className={PANEL}>
-        <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Card payment</p>
-        <div className="mt-4 space-y-3" aria-hidden="true">
-          <div className="h-11 rounded-xl bg-paper/90" />
-          <div className="grid grid-cols-2 gap-3">
-            <div className="h-11 rounded-xl bg-paper/90" />
-            <div className="h-11 rounded-xl bg-paper/90" />
-          </div>
-        </div>
-        <div className="mt-5 flex items-center justify-center rounded-full bg-brand px-6 py-3 font-semibold text-white">
-          Pay now
-        </div>
-        <p className="mt-3 text-center text-sm text-white/60">Booking confirmed once payment goes through</p>
-      </div>
-    ),
-  },
-  {
     title: 'Meet your guide',
-    text: 'Your confirmation shows your licensed guide and your vehicle, so you know who is meeting you before you arrive.',
+    text: 'A licensed local guide and a vehicle come with every trip, so someone who knows the way is with you from the first day.',
     scene: (
       <PhotoScene src="/packages/druk-path-trek.jpg">
         <div className="rounded-2xl bg-paper p-4 text-ink shadow-xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted">On your confirmation</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">With you on every trip</p>
           <ul className="mt-2 space-y-1.5 font-medium">
             <li className="flex items-center gap-2"><Tick />Licensed guide</li>
             <li className="flex items-center gap-2"><Tick />Vehicle for the trip</li>
