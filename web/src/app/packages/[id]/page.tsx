@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { EnquiryButtons } from "@/components/enquiry-buttons";
 import { PACKAGES, getPackage } from "@/lib/packages";
 import {
   CATEGORY_LABELS,
@@ -111,6 +112,10 @@ async function PackageDetail({ params }: { params: Promise<{ id: string }> }) {
         <p className="mt-4 text-base">
           Government fees for visitors are not part of this price. We explain them when you enquire.
         </p>
+        <div className="mt-6 border-t border-line pt-6">
+          <p className="mb-3 font-semibold">Interested in this trip?</p>
+          <EnquiryButtons trip={pkg} />
+        </div>
       </aside>
     </div>
   );

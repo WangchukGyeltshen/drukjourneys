@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import { Suspense } from 'react'
-import { UserMenu } from '@/components/user-menu'
+import { whatsappLink } from '@/lib/contact'
 
 // Transparent at rest so the header blends into the page, and filled with the
 // site's dark ink colour on hover. Keyboard focus does the same, so keyboard
@@ -20,9 +19,14 @@ export function SiteHeader() {
               </Link>
             </li>
             <li>
-              <Suspense fallback={<span className="inline-block min-h-11 w-16" aria-hidden="true" />}>
-                <UserMenu />
-              </Suspense>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-deep"
+              >
+                Enquire
+              </a>
             </li>
           </ul>
         </nav>
