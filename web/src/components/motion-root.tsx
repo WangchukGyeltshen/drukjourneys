@@ -6,6 +6,28 @@ import Lenis from 'lenis'
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 
+// The season the script in the layout marked on <html>, read when this code
+// first loads, which is before React renders anything.
+const EARLY_NOW = typeof document === 'undefined' ? undefined : document.documentElement.dataset.now
+
+/**
+ * Keeps the js class and the season mark on <html>. If React ever has to
+ * rebuild the page in the browser (a host may add its own script to <body>,
+ * which React does not expect), <html> is reset to its server attributes:
+ * that would leave every verse unclipped and the current window unmarked.
+ */
+function keepEarlyMarks() {
+  const root = document.documentElement
+  const restore = () => {
+    if (!root.classList.contains('js')) root.classList.add('js')
+    if (EARLY_NOW && !root.dataset.now) root.dataset.now = EARLY_NOW
+  }
+  restore()
+  const observer = new MutationObserver(restore)
+  observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-now'] })
+  return () => observer.disconnect()
+}
+
 /**
  * The page's one motion system, mounted once in the layout:
  * - smooth, inertial scrolling (Lenis);
@@ -20,8 +42,10 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n))
 export function MotionRoot() {
   const pathname = usePathname()
 
+  useEffect(keepEarlyMarks, [])
+
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce =window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const lenis = reduce ? null : new Lenis({ autoRaf: true, lerp: 0.13, anchors: { offset: -8, duration: 0.9 } })
 
     const header = document.querySelector<HTMLElement>('.site-header')
